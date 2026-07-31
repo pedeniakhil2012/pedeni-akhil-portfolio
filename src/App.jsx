@@ -1,0 +1,56 @@
+import React, { useState, useEffect } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import { Loader } from './components/Loader';
+import { CustomCursor } from './components/CustomCursor';
+import { ScrollProgress } from './components/ScrollProgress';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { About } from './components/About';
+import { Skills } from './components/Skills';
+import { Projects } from './components/Projects';
+import { Vision } from './components/Vision';
+import { Timeline } from './components/Timeline';
+import { Contact } from './components/Contact';
+import { Footer } from './components/Footer';
+import { initLenisScroll } from './animations/gsap';
+
+export default function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const lenis = initLenisScroll();
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
+
+  return (
+    <div className="relative min-h-screen bg-[#f4f4f0] text-black font-sans selection:bg-[#000000] selection:text-[#ffffff] overflow-x-hidden">
+      {/* Minimal Luxury Editorial Loader */}
+      <AnimatePresence mode="wait">
+        {loading && <Loader key="loader" onFinish={() => setLoading(false)} />}
+      </AnimatePresence>
+
+      {/* Reticle Cursor (Auto-disabled on mobile/touch screens via CSS) */}
+      <CustomCursor />
+
+      {/* Scroll Progress Bar */}
+      <ScrollProgress />
+
+      {/* Editorial Header Navbar with PA Brand Logo Badge */}
+      <Navbar />
+
+      {/* Main Editorial Content Container */}
+      <div className="max-w-7xl mx-auto border-x border-black/10 mt-16 bg-[#f4f4f0]">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Vision />
+        <Timeline />
+        <Contact />
+        <Footer />
+      </div>
+    </div>
+  );
+}

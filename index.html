@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en" class="light scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedeni Akhil // Akhil Technologies</title>
+  <meta name="description" content="Editorial masterpiece portfolio for Pedeni Akhil — Student Developer & AI-Powered Web & App Creator. Founder of Akhil Technologies." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis CDN -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            editorial: {
+              bg: '#f4f4f0',
+              card: '#ffffff',
+              dark: '#000000',
+              muted: '#555555',
+              border: 'rgba(0, 0, 0, 0.12)',
+              gold: '#D9A441'
+            }
+          },
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            heading: ['Syne', 'sans-serif'],
+            mono: ['Fira Code', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f4f4f0;
+      color: #000000;
+      overflow-x: hidden;
+      font-family: 'Outfit', sans-serif;
+    }
+    .grid-border-line {
+      border-color: rgba(0, 0, 0, 0.12);
+    }
+    .font-editorial {
+      font-family: 'Syne', sans-serif !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.04em !important;
+    }
+    .font-serif {
+      font-family: 'Playfair Display', serif !important;
+    }
+    .font-mono {
+      font-family: 'Fira Code', monospace !important;
+    }
+    /* Master Refined Luxury Reticle Cursor */
+    #custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      pointer-events: none !important;
+      z-index: 9999;
+      mix-blend-mode: difference;
+      will-change: transform;
+      opacity: 0;
+      transform: translate3d(-1000px, -1000px, 0);
+      transition: opacity 0.3s ease, width 0.2s ease, height 0.2s ease;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid #ffffff;
+      background-color: transparent;
+      border-radius: 50%;
+      pointer-events: none !important;
+      z-index: 9998;
+      mix-blend-mode: difference;
+      will-change: transform;
+      opacity: 0;
+      transform: translate3d(-1000px, -1000px, 0);
+      transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fira Code', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      color: #000000;
+      letter-spacing: 0.15em;
+    }
+
+    /* Reticle Hover Modes */
+    body.cursor-hover-text #cursor-ring {
+      width: 96px;
+      height: 96px;
+      background-color: #ffffff;
+      mix-blend-mode: difference;
+    }
+    body.cursor-hover-text #custom-cursor {
+      opacity: 0 !important;
+    }
+
+    body.cursor-hover-btn #cursor-ring {
+      width: 56px;
+      height: 56px;
+      background-color: #ffffff;
+      mix-blend-mode: difference;
+    }
+
+    body.cursor-hover-img #cursor-ring {
+      width: 90px;
+      height: 90px;
+      background-color: transparent !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.3) !important;
+      mix-blend-mode: normal !important;
+      color: #ffffff !important;
+    }
+    body.cursor-hover-img #custom-cursor {
+      mix-blend-mode: normal !important;
+      background-color: #ffffff !important;
+    }
+
+    /* Minimal Luxury Editorial Loader */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      color: #ffffff;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3rem;
+      will-change: transform;
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #loader.loaded {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    /* 3D Perspective & Depth Transform Styling for Scroll Screen Reveal */
+    section {
+      scroll-margin-top: 80px;
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+      perspective: 1200px;
+    }
+    footer {
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+      perspective: 1200px;
+    }
+
+    /* Mobile Responsiveness & Touch Optimization: Flatten 3D transforms on mobile screens */
+    @media (max-width: 768px) {
+      section, footer {
+        transform: none !important;
+        perspective: none !important;
+        transform-style: flat !important;
+      }
+      .tilt-card {
+        transform: none !important;
+      }
+      #custom-cursor, #cursor-ring {
+        display: none !important;
+      }
+      body, a, button, input, textarea {
+        cursor: auto !important;
+      }
+    }
+
+    /* React Bits Infinite Marquee Ticker Keyframe Animation */
+    @keyframes marqueeTicker {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee-ticker {
+      display: inline-flex;
+      animation: marqueeTicker 28s linear infinite;
+    }
+    .animate-marquee-ticker:hover {
+      animation-play-state: paused;
+    }
+
+    /* React Bits Spotlight Card Radial Gradient Glow */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(450px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(0, 0, 0, 0.08), transparent 80%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Disable Custom Cursor on Touch Screens & Mobile Viewports */
+    @media (max-width: 1024px), (hover: none) {
+      #custom-cursor, #cursor-ring {
+        display: none !important;
+      }
+      body, a, button, input, textarea {
+        cursor: auto !important;
+      }
+    }
+  </style>
+  <!-- Browser Tab Icon (Clean White Background Black PA Logo - No Border) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ffffff'/><text x='50%' y='68%' font-family='system-ui, sans-serif' font-weight='900' font-size='55' fill='%23000000' text-anchor='middle'>PA</text></svg>" />
+</head>
+<body class="selection:bg-[#000000] selection:text-[#ffffff]">
+
+  <!-- Custom Reticle Cursor -->
+  <div id="custom-cursor"></div>
+  <div id="cursor-ring"></div>
+  <script>
+    (function() {
+      var c = document.getElementById('custom-cursor');
+      var r = document.getElementById('cursor-ring');
+      if (!c || !r) return;
+      var mx = -1000, my = -1000, rx = -1000, ry = -1000, active = false;
+
+      function onMove(e) {
+        mx = e.clientX; my = e.clientY;
+        c.style.transform = 'translate3d(' + (mx - 4) + 'px, ' + (my - 4) + 'px, 0)';
+        if (!active) {
+          active = true; rx = mx; ry = my;
+          c.style.opacity = '1'; r.style.opacity = '1';
+        }
+      }
+
+      window.addEventListener('mousemove', onMove, { passive: true });
+      window.addEventListener('pointermove', onMove, { passive: true });
+
+      document.addEventListener('mouseleave', function() {
+        active = false; c.style.opacity = '0'; r.style.opacity = '0';
+      });
+
+      function loop() {
+        if (active) {
+          rx += (mx - rx) * 0.28; ry += (my - ry) * 0.28;
+          r.style.transform = 'translate3d(' + (rx - 22) + 'px, ' + (ry - 22) + 'px, 0)';
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+
+      document.addEventListener('mouseover', function(e) {
+        var t = e.target;
+        document.body.classList.remove('cursor-hover-text', 'cursor-hover-btn', 'cursor-hover-img');
+        r.textContent = '';
+        if (t.tagName === 'IMG' || t.closest('img') || t.id === 'hero-portrait' || t.id === 'about-portrait') {
+          document.body.classList.add('cursor-hover-img'); r.textContent = 'VIEW';
+        } else if (t.tagName === 'A' || t.tagName === 'BUTTON' || t.closest('a') || t.closest('button')) {
+          document.body.classList.add('cursor-hover-btn'); r.textContent = 'EXPLORE';
+        } else if (
+          t.closest('h1') || t.closest('h2') || t.closest('h3') || t.closest('h4') ||
+          t.closest('blockquote') || t.closest('p') || t.closest('table') ||
+          t.closest('.font-editorial') || t.closest('.font-mono')
+        ) {
+          document.body.classList.add('cursor-hover-text');
+        }
+      });
+    })();
+  </script>
+
+  <!-- Minimal Luxury Editorial Loader -->
+  <div id="loader">
+    <!-- Top Metadata -->
+    <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-slate-400 border-b border-white/10 pb-4">
+      <div>PEDENI AKHIL // AKHIL TECHNOLOGIES</div>
+      <div>2026 EDITION</div>
+    </div>
+
+    <!-- Center Monogram Title -->
+    <div class="my-auto text-center space-y-4">
+      <div class="font-editorial text-8xl sm:text-9xl font-black text-white tracking-widest leading-none">
+        PA
+      </div>
+      <div class="font-mono text-xs text-white/70 uppercase tracking-[0.35em]">
+        STUDENT DEVELOPER • AI-POWERED CREATOR
+      </div>
+    </div>
+
+    <!-- Bottom Progress & Digital Counter -->
+    <div class="border-t border-white/10 pt-6 flex items-end justify-between">
+      <div class="w-48 space-y-2">
+        <div class="font-mono text-[10px] text-slate-400 uppercase tracking-widest">INITIALIZING EXPERIENCE</div>
+        <div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
+          <div id="loader-progress" class="h-full bg-white w-0 transition-all duration-100"></div>
+        </div>
+      </div>
+      <div id="loader-counter" class="font-editorial text-6xl font-black text-white leading-none">
+        00%
+      </div>
+    </div>
+
+    <!-- INLINE INSTANT LOADER REVEAL SCRIPT (Runs immediately on DOM parse!) -->
+    <script>
+      (function() {
+        let p = 0;
+        const prog = document.getElementById('loader-progress');
+        const cnt = document.getElementById('loader-counter');
+        const ldr = document.getElementById('loader');
+        
+        const interval = setInterval(function() {
+          p += Math.floor(Math.random() * 12) + 8;
+          if (p >= 100) {
+            p = 100;
+            clearInterval(interval);
+            if (prog) prog.style.width = '100%';
+            if (cnt) cnt.textContent = '100%';
+            setTimeout(function() {
+              if (ldr) {
+                ldr.classList.add('loaded');
+                setTimeout(function() {
+                  ldr.style.display = 'none';
+                }, 1250);
+              }
+            }, 500);
+          } else {
+            if (prog) prog.style.width = p + '%';
+            if (cnt) cnt.textContent = (p < 10 ? '0' + p : p) + '%';
+          }
+        }, 60);
+      })();
+    </script>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-[3px] bg-[#f4f4f0] z-50">
+    <div id="progress-fill" class="h-full bg-[#000000]" style="width: 0%;"></div>
+  </div>
+
+  <!-- Editorial Navigation Header with Centered White/Black PA Logo & Bhubaneswar Location -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-[#f4f4f0]/90 backdrop-blur-md border-b border-black/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between font-mono text-xs uppercase tracking-wider">
+      
+      <!-- Left Name & Live Location -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <a href="#hero" class="font-bold text-black hover:text-slate-600 transition-colors text-[11px] sm:text-xs">
+          PEDENI AKHIL
+        </a>
+        <span class="text-slate-300 hidden md:inline">//</span>
+        <div id="live-clock" class="hidden md:inline-block text-[10px] text-slate-700 font-bold tracking-widest bg-white border border-black/10 px-2.5 py-1 rounded font-mono shadow-sm">
+          BHUBANESWAR, IN // <span id="clock-time">00:00:00</span> IST
+          <script>
+            (function() {
+              function tick() {
+                var n = new Date();
+                var h = String(n.getHours()).padStart(2, '0');
+                var m = String(n.getMinutes()).padStart(2, '0');
+                var s = String(n.getSeconds()).padStart(2, '0');
+                var el = document.getElementById('clock-time');
+                if (el) el.textContent = h + ':' + m + ':' + s;
+              }
+              tick();
+              setInterval(tick, 1000);
+            })();
+          </script>
+        </div>
+      </div>
+
+      <!-- Center Logo Monogram -->
+      <a href="#hero" class="flex items-center justify-center font-editorial font-black text-xl sm:text-2xl tracking-tighter text-black hover:opacity-70 transition-opacity select-none px-2 py-1">
+        PA
+      </a>
+
+      <!-- Right Navigation Links -->
+      <nav class="flex items-center gap-2.5 sm:gap-6 font-mono text-[11px] sm:text-xs text-slate-600">
+        <a href="#about" class="hover:text-black transition-colors">About</a>
+        <a href="#skills" class="hidden sm:inline hover:text-black transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-black transition-colors">Projects</a>
+        <a href="#contact" class="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded bg-black text-white font-bold hover:bg-slate-800 transition-colors text-[10px] sm:text-xs">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Main Editorial Layout Container -->
+  <div class="max-w-7xl mx-auto border-x border-black/10 mt-16 bg-[#f4f4f0]">
+
+    <!-- HERO SECTION (Pic 1 Hero Portrait) -->
+    <section id="hero" class="relative py-20 px-6 sm:px-12 border-b border-black/10">
+      
+      <!-- Metadata Row -->
+      <div class="flex items-center justify-between font-mono text-[11px] text-slate-500 uppercase tracking-widest pb-8 mb-8 border-b border-black/10">
+        <div>STUDENT DEVELOPER // AI CREATOR</div>
+        <div>AKHIL TECHNOLOGIES</div>
+        <div>[ 01 / 05 ]</div>
+      </div>
+
+      <!-- Split Editorial Headline Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-6">
+
+        <!-- Left Typography Column -->
+        <div class="lg:col-span-4 space-y-1 font-editorial text-3xl sm:text-5xl xl:text-6xl leading-tight tracking-tight text-black">
+          <div>i'm</div>
+          <div>and i</div>
+          <div>ideas</div>
+        </div>
+
+        <!-- Center Portrait Column: Pic 1 from images folder -->
+        <div class="lg:col-span-4 flex flex-col items-center justify-center relative">
+          <div class="relative w-64 sm:w-80 h-80 sm:h-96 rounded-xl overflow-hidden border border-black/20 shadow-2xl bg-white group tilt-card spotlight-card">
+            <img id="hero-portrait" src="./images/pic1.webp" alt="Pedeni Akhil - Hero Portrait" class="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-700" />
+            <div class="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-sm p-2 border border-black/10 rounded text-center">
+              <span class="font-mono text-[9px] uppercase tracking-widest text-black font-bold">PEDENI AKHIL // PORTRAIT 01</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Typography Column (Clean comfortable sizing keeps Pedeni inside the border line) -->
+        <div class="lg:col-span-4 space-y-1 font-editorial text-3xl sm:text-5xl xl:text-6xl leading-tight tracking-tight text-black text-left lg:text-right px-2 lg:px-4">
+          <div class="font-black">Pedeni</div>
+          <div class="font-black">Akhil</div>
+          <div>make</div>
+          <div>work</div>
+        </div>
+
+      </div>
+
+      <!-- Subtitle Editorial Paragraph -->
+      <div class="max-w-2xl pt-12 border-t border-black/10 mt-12 grid sm:grid-cols-2 gap-6 items-end">
+        <div>
+          <p class="font-serif italic text-lg text-slate-800 leading-relaxed">
+            "Pedeni Akhil is a student developer exploring artificial intelligence, web development, and creative technology. Turning imagination into interactive experiences."
+          </p>
+        </div>
+        <div class="font-mono text-xs text-slate-500 uppercase tracking-wider space-y-1">
+          <div>AI-Powered Web & App Creator</div>
+          <div class="text-black font-bold">Founder of Akhil Technologies</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REACT BITS INFINITE MARQUEE TICKER BAR -->
+    <div class="py-4 bg-black text-white overflow-hidden whitespace-nowrap border-y border-black select-none font-mono text-xs uppercase tracking-widest z-20 relative">
+      <div class="animate-marquee-ticker gap-8 items-center">
+        <span>PEDENI AKHIL</span> <span class="text-slate-500">•</span>
+        <span class="font-bold text-white">AKHIL TECHNOLOGIES</span> <span class="text-slate-500">•</span>
+        <a href="https://session-psl.pages.dev" target="_blank" class="underline hover:text-slate-300">SESSION PSL (SESSION-PSL.PAGES.DEV)</a> <span class="text-slate-500">•</span>
+        <span>AI-POWERED CREATOR</span> <span class="text-slate-500">•</span>
+        <span>STUDENT DEVELOPER</span> <span class="text-slate-500">•</span>
+        <span>HTML5 • CSS3 • JAVASCRIPT • JAVA</span> <span class="text-slate-500">•</span>
+        <span>BHUBANESWAR, INDIA</span> <span class="text-slate-500">•</span>
+
+        <span>PEDENI AKHIL</span> <span class="text-slate-500">•</span>
+        <span class="font-bold text-white">AKHIL TECHNOLOGIES</span> <span class="text-slate-500">•</span>
+        <a href="https://session-psl.pages.dev" target="_blank" class="underline hover:text-slate-300">SESSION PSL (SESSION-PSL.PAGES.DEV)</a> <span class="text-slate-500">•</span>
+        <span>AI-POWERED CREATOR</span> <span class="text-slate-500">•</span>
+        <span>STUDENT DEVELOPER</span> <span class="text-slate-500">•</span>
+        <span>HTML5 • CSS3 • JAVASCRIPT • JAVA</span> <span class="text-slate-500">•</span>
+        <span>BHUBANESWAR, INDIA</span> <span class="text-slate-500">•</span>
+      </div>
+    </div>
+
+    <!-- SECTION 2: ABOUT SECTION (Pic 2 About Portrait) -->
+    <section id="about" class="py-24 px-6 sm:px-12 border-b border-black/10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center mb-16">
+        <!-- About Left Column: Pic 2 from images folder -->
+        <div class="lg:col-span-4 flex flex-col items-center">
+          <div class="relative w-full max-w-sm h-96 rounded-xl overflow-hidden border border-black/20 shadow-2xl bg-white group tilt-card spotlight-card">
+            <img id="about-portrait" src="./images/pic2.jpeg" alt="Pedeni Akhil - About Portrait" class="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-700" />
+            <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-3 border border-black/10 rounded">
+              <div class="font-heading font-bold text-xs uppercase text-black">Pedeni Akhil</div>
+              <div class="font-mono text-[9px] text-black uppercase tracking-widest font-bold">Founder // Akhil Technologies</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Right Column: Editorial Headline & Manifesto -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="font-mono text-xs text-slate-500 uppercase tracking-widest">[ 02 / 05 ] // BIOGRAPHY</div>
+          <h2 class="font-editorial text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-tight text-black">
+            Young AI Developer at the <span class="font-serif italic font-normal">Intersection</span> of Technology & Design
+          </h2>
+          <blockquote class="font-serif italic text-lg sm:text-xl text-slate-700 leading-relaxed border-l-2 border-black pl-6">
+            "Pedeni Akhil is a student developer exploring artificial intelligence, web development, and creative technology. Using AI-powered tools, he creates modern digital experiences and continuously learns new technologies to build the future."
+          </blockquote>
+        </div>
+      </div>
+
+      <!-- 4-Quadrant Editorial Grid -->
+      <div class="grid md:grid-cols-2 gap-px bg-black/10 border border-black/10">
+        
+        <!-- Quadrant 01 -->
+        <div class="bg-[#f4f4f0] p-8 sm:p-12 space-y-4 hover:bg-white transition-colors group">
+          <div class="flex items-center justify-between font-editorial text-4xl text-slate-300 group-hover:text-black transition-colors">
+            <span>01</span>
+            <span class="font-mono text-xs tracking-widest text-black font-bold">CORE FOCUS</span>
+          </div>
+          <h3 class="font-editorial text-2xl text-black uppercase">AI-Assisted Development</h3>
+          <p class="text-slate-600 text-xs font-sans leading-relaxed">
+            Leveraging LLMs, neural workflows, and prompt engineering to build next-generation intelligent applications.
+          </p>
+        </div>
+
+        <!-- Quadrant 02 -->
+        <div class="bg-[#f4f4f0] p-8 sm:p-12 space-y-4 hover:bg-white transition-colors group">
+          <div class="flex items-center justify-between font-editorial text-4xl text-slate-300 group-hover:text-black transition-colors">
+            <span>02</span>
+            <span class="font-mono text-xs tracking-widest text-black font-bold">CORE FOCUS</span>
+          </div>
+          <h3 class="font-editorial text-2xl text-black uppercase">Web Architecture</h3>
+          <p class="text-slate-600 text-xs font-sans leading-relaxed">
+            Building performant, semantic HTML5, CSS3, JavaScript, and Java web systems with responsive layout design.
+          </p>
+        </div>
+
+        <!-- Quadrant 03 -->
+        <div class="bg-[#f4f4f0] p-8 sm:p-12 space-y-4 hover:bg-white transition-colors group">
+          <div class="flex items-center justify-between font-editorial text-4xl text-slate-300 group-hover:text-black transition-colors">
+            <span>03</span>
+            <span class="font-mono text-xs tracking-widest text-black font-bold">CORE FOCUS</span>
+          </div>
+          <h3 class="font-editorial text-2xl text-black uppercase">Mobile Application Dev</h3>
+          <p class="text-slate-600 text-xs font-sans leading-relaxed">
+            Crafting mobile app architectures focused on seamless user flows and cross-platform UI engineering.
+          </p>
+        </div>
+
+        <!-- Quadrant 04 -->
+        <div class="bg-[#f4f4f0] p-8 sm:p-12 space-y-4 hover:bg-white transition-colors group">
+          <div class="flex items-center justify-between font-editorial text-4xl text-slate-300 group-hover:text-black transition-colors">
+            <span>04</span>
+            <span class="font-mono text-xs tracking-widest text-black font-bold">CORE FOCUS</span>
+          </div>
+          <h3 class="font-editorial text-2xl text-black uppercase">UI/UX & Problem Solving</h3>
+          <p class="text-slate-600 text-xs font-sans leading-relaxed">
+            Editorial layout design systems, Git/GitHub workflows, and structured algorithmic problem solving.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: SKILLS MATRIX TABLE (A Track of Excellence) -->
+    <section id="skills" class="py-24 px-6 sm:px-12 border-b border-black/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <h2 class="font-editorial text-4xl sm:text-6xl uppercase tracking-tight">
+          A Track <span class="font-serif italic font-normal">of Excellence</span>
+        </h2>
+        <div class="font-mono text-xs text-slate-500 uppercase tracking-widest">
+          10 CORE SKILL CAPABILITIES
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Table Column -->
+        <div class="lg:col-span-8 overflow-x-auto border border-black/10 bg-white">
+          <table class="w-full text-left font-mono text-xs border-collapse">
+            <thead>
+              <tr class="bg-[#f4f4f0] border-b border-black/10 uppercase text-slate-500">
+                <th class="p-4">SKILL</th>
+                <th class="p-4">CATEGORY</th>
+                <th class="p-4">LEVEL</th>
+                <th class="p-4">STATUS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/10">
+              <tr class="hover:bg-[#f4f4f0] transition-colors">
+                <td class="p-4 font-bold text-black">HTML5</td>
+                <td class="p-4 text-slate-600">Core Web</td>
+                <td class="p-4 text-black font-bold">Advanced</td>
+                <td class="p-4 text-slate-400">Mastered</td>
+              </tr>
+              <tr class="hover:bg-[#f4f4f0] transition-colors">
+                <td class="p-4 font-bold text-black">CSS3</td>
+                <td class="p-4 text-slate-600">Styling & Layout</td>
+                <td class="p-4 text-black font-bold">Advanced</td>
+                <td class="p-4 text-slate-400">Mastered</td>
+              </tr>
+              <tr class="hover:bg-[#f4f4f0] transition-colors">
+                <td class="p-4 font-bold text-black">JavaScript</td>
+                <td class="p-4 text-slate-600">Programming</td>
+                <td class="p-4 text-black font-bold">Advanced</td>
+                <td class="p-4 text-slate-400">Active</td>
+              </tr>
+              <tr class="hover:bg-[#f4f4f0] transition-colors">
+                <td class="p-4 font-bold text-black">Java</td>
+                <td class="p-4 text-slate-600">Backend / OOP</td>
+                <td class="p-4 text-slate-600">Intermediate</td>
+                <td class="p-4 text-slate-400">Active</td>
+              </tr>
+              <tr class="hover:bg-[#f4f4f0] transition-colors">
+                <td class="p-4 font-bold text-black">AI-Assisted Development</td>
+                <td class="p-4 text-slate-600">AI & Innovation</td>
+                <td class="p-4 text-black font-bold">Master</td>
+                <td class="p-4 text-black font-bold">Core Focus</td>
+              </tr>
+              <tr class="hover:bg-[#f4f4f0] transition-colors">
+                <td class="p-4 font-bold text-black">Web Development</td>
+                <td class="p-4 text-slate-600">Full-Stack</td>
+                <td class="p-4 text-black font-bold">Advanced</td>
+                <td class="p-4 text-slate-400">Active</td>
+              </tr>
+              <tr class="hover:bg-[#f4f4f0] transition-colors">
+                <td class="p-4 font-bold text-black">Mobile Application Dev</td>
+                <td class="p-4 text-slate-600">App Engineering</td>
+                <td class="p-4 text-slate-600">Intermediate</td>
+                <td class="p-4 text-slate-400">Active</td>
+              </tr>
+              <tr class="hover:bg-[#f4f4f0] transition-colors">
+                <td class="p-4 font-bold text-black">UI/UX Fundamentals</td>
+                <td class="p-4 text-slate-600">Design System</td>
+                <td class="p-4 text-black font-bold">Advanced</td>
+                <td class="p-4 text-slate-400">Mastered</td>
+              </tr>
+              <tr class="hover:bg-[#f4f4f0] transition-colors">
+                <td class="p-4 font-bold text-black">Git & GitHub</td>
+                <td class="p-4 text-slate-600">DevOps</td>
+                <td class="p-4 text-black font-bold">Advanced</td>
+                <td class="p-4 text-slate-400">Active</td>
+              </tr>
+              <tr class="hover:bg-[#f4f4f0] transition-colors">
+                <td class="p-4 font-bold text-black">Problem Solving</td>
+                <td class="p-4 text-slate-600">Engineering Mindset</td>
+                <td class="p-4 text-black font-bold">Core Strength</td>
+                <td class="p-4 text-black font-bold">Continuous</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Metric Side Card (Matching reference shoe thumbnail style) -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-white p-8 border border-black/10 text-center space-y-4">
+            <div class="font-editorial text-5xl font-black text-black">35%</div>
+            <div class="font-mono text-xs uppercase text-slate-500">Development Velocity Boost via AI</div>
+            <div class="w-full h-40 bg-slate-900 rounded overflow-hidden relative my-4">
+              <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80" alt="Tech" class="w-full h-full object-cover filter grayscale contrast-125" />
+            </div>
+            <div class="font-mono text-[10px] uppercase text-black font-bold tracking-widest">AKHIL TECHNOLOGIES LABS</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: DIGITAL EXPERIMENTS & LIVE PROJECTS -->
+    <section id="projects" class="py-24 px-6 sm:px-12 border-b border-black/10">
+      <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <div class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">[ 03 / 05 ] // PORTFOLIO SHOWCASE</div>
+          <h2 class="font-editorial text-4xl sm:text-6xl uppercase tracking-tight">
+            Crafting <span class="font-serif italic font-normal">Solutions</span> That Work
+          </h2>
+        </div>
+        <div class="font-mono text-xs text-black font-bold uppercase tracking-widest border-b-2 border-black pb-1">
+          LIVE DEPLOYMENTS & PROTOTYPES
+        </div>
+      </div>
+
+      <!-- FEATURED DEPLOYED PROJECT CARD: SESSION PSL -->
+      <div class="mb-16 bg-white border-2 border-black p-8 sm:p-12 relative overflow-hidden group shadow-xl tilt-card spotlight-card">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="space-y-4 max-w-2xl">
+            <div class="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-slate-500">
+              <span class="px-3 py-1 bg-black text-white font-bold rounded-sm">FEATURED DEPLOYMENT</span>
+              <span>// SECURE ENCRYPTED VAULT</span>
+            </div>
+            <h3 class="font-editorial text-3xl sm:text-5xl font-black text-black uppercase tracking-tight">
+              Session PSL
+            </h3>
+            <div class="font-serif italic text-lg sm:text-xl text-slate-800 font-semibold">
+              "Your Identity. Secured and Encrypted."
+            </div>
+            <p class="font-mono text-xs text-slate-600 leading-relaxed">
+              SessionPSL is the ultimate vault for your Session IDs and Recovery Phrases. Encrypted, highly available, and tailored for secure, anonymous communication.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-3 font-mono text-xs">
+              <a href="https://session-psl.pages.dev" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 bg-black text-white font-bold uppercase tracking-wider hover:bg-slate-800 transition-colors inline-flex items-center gap-2 magnetic-btn">
+                <span>LAUNCH SESSION PSL</span>
+                <span>↗</span>
+              </a>
+              <span class="text-slate-500 font-semibold">session-psl.pages.dev</span>
+            </div>
+          </div>
+
+          <!-- Security Card Visual Badge -->
+          <div class="w-full lg:w-80 h-52 bg-[#000000] text-white p-6 rounded-xl border border-black flex flex-col justify-between font-mono text-xs shadow-2xl relative">
+            <div class="flex justify-between items-center text-slate-400 text-[10px] tracking-widest">
+              <span>ENCRYPTED VAULT</span>
+              <span class="flex items-center gap-1 text-emerald-400 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                LIVE
+              </span>
+            </div>
+            <div>
+              <div class="font-editorial text-2xl font-black text-white tracking-widest">SESSION PSL</div>
+              <div class="text-[10px] text-slate-400 mt-1">SESSION ID & RECOVERY VAULT</div>
+            </div>
+            <div class="text-[9px] text-slate-400 truncate border-t border-white/10 pt-2">
+              HTTPS://SESSION-PSL.PAGES.DEV
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <button onclick="switchCategory('01')" id="tab-01" class="p-8 bg-white border-2 border-black text-left">
+          <span class="font-editorial text-3xl font-black text-black block mb-2">01</span>
+          <h3 class="font-editorial text-xl font-bold uppercase text-black">Learning Journey</h3>
+          <p class="font-mono text-xs text-slate-500 mt-1">HTML, CSS, JS, Java, AI Tools</p>
+        </button>
+
+        <button onclick="switchCategory('02')" id="tab-02" class="p-8 bg-[#f4f4f0] border border-black/10 text-left opacity-70 hover:opacity-100">
+          <span class="font-editorial text-3xl font-black text-black block mb-2">02</span>
+          <h3 class="font-editorial text-xl font-bold uppercase text-black">Coming Soon</h3>
+          <p class="font-mono text-xs text-slate-500 mt-1">AI Tools, Smart Sites, Apps</p>
+        </button>
+
+        <button onclick="switchCategory('03')" id="tab-03" class="p-8 bg-[#f4f4f0] border border-black/10 text-left opacity-70 hover:opacity-100">
+          <span class="font-editorial text-3xl font-black text-black block mb-2">03</span>
+          <h3 class="font-editorial text-xl font-bold uppercase text-black">Future Vision</h3>
+          <p class="font-mono text-xs text-slate-500 mt-1">AI Platforms, Akhil Tech</p>
+        </button>
+      </div>
+
+      <!-- Category Card Output -->
+      <div class="bg-white p-8 sm:p-12 border border-black/10" id="experiments-content">
+        <h3 class="font-editorial text-2xl font-bold uppercase text-black mb-8" id="cat-title">01 — LEARNING JOURNEY</h3>
+        <div class="grid sm:grid-cols-2 gap-6" id="cat-items">
+          <div class="p-6 bg-[#f4f4f0] border border-black/10">
+            <h4 class="font-editorial text-lg font-bold text-black mb-1">HTML5 & CSS3 Masterclass</h4>
+            <p class="font-mono text-xs text-slate-600">Semantic layout architecture & editorial typography</p>
+          </div>
+          <div class="p-6 bg-[#f4f4f0] border border-black/10">
+            <h4 class="font-editorial text-lg font-bold text-black mb-1">JavaScript Async & DOM Logic</h4>
+            <p class="font-mono text-xs text-slate-600">Interactive state management & API integrations</p>
+          </div>
+          <div class="p-6 bg-[#f4f4f0] border border-black/10">
+            <h4 class="font-editorial text-lg font-bold text-black mb-1">Java Object-Oriented Principles</h4>
+            <p class="font-mono text-xs text-slate-600">Core OOP concepts & algorithmic problem solving</p>
+          </div>
+          <div class="p-6 bg-[#f4f4f0] border border-black/10">
+            <h4 class="font-editorial text-lg font-bold text-black mb-1">AI-Assisted Development Workflows</h4>
+            <p class="font-mono text-xs text-slate-600">Leveraging LLMs & AI tools for rapid prototyping</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: VISION / FEATURED BOOK CARD (Author of Unseen Connections) -->
+    <section id="vision" class="py-24 px-6 sm:px-12 border-b border-black/10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Text -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="font-mono text-xs text-slate-500 uppercase tracking-widest font-bold">FOUNDER'S VISION</div>
+          <h2 class="font-editorial text-4xl sm:text-6xl uppercase tracking-tight">
+            Author <span class="font-serif italic font-normal">of</span> Future Systems
+          </h2>
+          <blockquote class="font-serif italic text-lg text-slate-700 leading-relaxed border-l-2 border-black pl-4">
+            "Today I learn, experiment, and build. Tomorrow I aim to create technology products through Akhil Technologies."
+          </blockquote>
+        </div>
+
+        <!-- Right 3D Book Graphic Mockup (Matching reference image book mockup) -->
+        <div class="lg:col-span-7 flex justify-center">
+          <div class="bg-black text-white p-10 sm:p-14 max-w-md w-full border border-black shadow-2xl flex flex-col justify-between h-96 relative group">
+            <div class="font-mono text-xs text-slate-400">AKHIL TECHNOLOGIES EDITIONS</div>
+            <div>
+              <h3 class="font-editorial text-3xl font-extrabold text-white leading-tight uppercase mb-4">
+                BUILDING THE FUTURE WITH AI
+              </h3>
+              <p class="font-mono text-xs text-slate-400">
+                The Art of Creating Digital Systems & AI-Powered Web Experiences.
+              </p>
+            </div>
+            <div class="font-mono text-xs text-white border-t border-slate-800 pt-4 flex justify-between">
+              <span>PEDENI AKHIL</span>
+              <span class="text-white font-bold">VOL. 2026 →</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: TIMELINE (Developer Evolution) -->
+    <section id="timeline" class="py-24 px-6 sm:px-12 border-b border-black/10">
+      <div class="mb-16">
+        <h2 class="font-editorial text-4xl sm:text-6xl uppercase tracking-tight">
+          Learning <span class="font-serif italic font-normal">Journey</span> Evolution
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-px bg-black/10 border border-black/10">
+        <div class="bg-white p-6 space-y-3">
+          <span class="font-editorial text-3xl font-black text-black">01</span>
+          <h3 class="font-editorial text-lg uppercase text-black">Learning</h3>
+          <p class="font-mono text-xs text-slate-600">Core fundamentals of HTML5, CSS3, JS, Java, and AI tools.</p>
+        </div>
+        <div class="bg-white p-6 space-y-3">
+          <span class="font-editorial text-3xl font-black text-black">02</span>
+          <h3 class="font-editorial text-lg uppercase text-black">Building</h3>
+          <p class="font-mono text-xs text-slate-600">Constructing real-world web applications and user interfaces.</p>
+        </div>
+        <div class="bg-white p-6 space-y-3">
+          <span class="font-editorial text-3xl font-black text-black">03</span>
+          <h3 class="font-editorial text-lg uppercase text-black">Experimenting</h3>
+          <p class="font-mono text-xs text-slate-600">Testing generative AI integrations, scripts & layouts.</p>
+        </div>
+        <div class="bg-white p-6 space-y-3">
+          <span class="font-editorial text-3xl font-black text-black">04</span>
+          <h3 class="font-editorial text-lg uppercase text-black">Improving</h3>
+          <p class="font-mono text-xs text-slate-600">Refining code quality, performance metrics, UI/UX aesthetics.</p>
+        </div>
+        <div class="bg-white p-6 space-y-3">
+          <span class="font-editorial text-3xl font-black text-black">05</span>
+          <h3 class="font-editorial text-lg uppercase text-black">Creating</h3>
+          <p class="font-mono text-xs text-slate-600">Launching technology products through Akhil Technologies.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CONTACT GRID (Ready to Create Something Amazing?) -->
+    <section id="contact" class="py-24 px-6 sm:px-12 border-b border-black/10">
+      <div class="font-editorial text-4xl sm:text-7xl uppercase tracking-tight max-w-3xl mb-16">
+        Ready to Create <span class="font-serif italic font-normal">Something</span> Amazing?
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left Info & Copy Buttons -->
+        <div class="lg:col-span-5 space-y-6 font-mono text-xs">
+          <div class="text-black font-bold uppercase">Pedeni Akhil // Founder of Akhil Technologies</div>
+          <p class="text-slate-600 leading-relaxed font-sans">
+            Exploring AI development, web technologies, and software products. Open for collaborations, freelance projects, and tech opportunities.
+          </p>
+
+          <!-- Primary Email Copy Button -->
+          <div class="space-y-3">
+            <span class="text-[10px] text-slate-500 uppercase tracking-widest block">PRIMARY TRANSMISSION CHANNEL</span>
+            <button onclick="copyPrimaryEmail()" class="w-full py-3.5 px-5 bg-white border border-black hover:bg-black hover:text-white transition-all flex justify-between font-bold group">
+              <span id="primary-email-text" class="truncate">pedeniakhil@pedeniakhil.dpdns.org</span>
+              <span className="text-black font-bold group-hover:text-white" id="copy-primary-btn">COPY</span>
+            </button>
+
+            <!-- Secondary Email Copy Button -->
+            <span class="text-[10px] text-slate-500 uppercase tracking-widest block pt-2">SECONDARY TRANSMISSION CHANNEL</span>
+            <button onclick="copySecondaryEmail()" class="w-full py-3.5 px-5 bg-[#f4f4f0] border border-black/30 hover:border-black hover:bg-black hover:text-white transition-all flex justify-between font-bold group">
+              <span id="secondary-email-text" class="truncate">pslakhil@pedeniakhil.dpdns.org</span>
+              <span className="text-black font-bold group-hover:text-white" id="copy-secondary-btn">COPY</span>
+            </button>
+          </div>
+
+          <!-- Social Media Channels (Instagram & GitHub for pedeniakhil and pslakhil) -->
+          <div class="pt-4 border-t border-black/10 space-y-3">
+            <span class="text-[10px] text-slate-500 uppercase tracking-widest block">OFFICIAL SOCIAL CHANNELS // @PEDENIAKHIL</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://instagram.com/pedeniakhil" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white border border-black/20 hover:border-black font-bold text-xs uppercase transition-colors">
+                Instagram (@pedeniakhil)
+              </a>
+              <a href="https://github.com/pedeniakhil" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white border border-black/20 hover:border-black font-bold text-xs uppercase transition-colors">
+                GitHub (@pedeniakhil)
+              </a>
+            </div>
+
+            <span class="text-[10px] text-slate-500 uppercase tracking-widest block pt-2">SECONDARY CHANNELS // @PSLAKHIL</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://instagram.com/pslakhil" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-[#f4f4f0] border border-black/20 hover:border-black font-bold text-xs uppercase transition-colors">
+                Instagram (@pslakhil)
+              </a>
+              <a href="https://github.com/pslakhil" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-[#f4f4f0] border border-black/20 hover:border-black font-bold text-xs uppercase transition-colors">
+                GitHub (@pslakhil)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="lg:col-span-7 bg-white p-8 border border-black/10">
+          <form onsubmit="alert('Message Transmitted Successfully!'); return false;" class="space-y-6">
+            <div class="grid sm:grid-cols-2 gap-6 font-mono text-xs">
+              <div>
+                <label class="block uppercase text-slate-500 mb-2">Your Name</label>
+                <input type="text" required placeholder="Enter your name" class="w-full p-3 bg-[#f4f4f0] border border-black/20 text-black outline-none focus:border-black" />
+              </div>
+              <div>
+                <label class="block uppercase text-slate-500 mb-2">Your Email</label>
+                <input type="email" required placeholder="Enter your email" class="w-full p-3 bg-[#f4f4f0] border border-black/20 text-black outline-none focus:border-black" />
+              </div>
+            </div>
+            <div class="font-mono text-xs">
+              <label class="block uppercase text-slate-500 mb-2">Message</label>
+              <textarea rows="4" required placeholder="Describe your project..." class="w-full p-3 bg-[#f4f4f0] border border-black/20 text-black outline-none resize-none focus:border-black"></textarea>
+            </div>
+            <button type="submit" class="w-full py-4 bg-black text-white font-editorial text-sm uppercase tracking-wider hover:bg-slate-800 transition-colors">
+              Transmit Message →
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COLOSSAL FOOTER (With GSAP Magnetic Hover & Scale Animation) -->
+    <footer class="py-24 px-6 sm:px-12 text-center overflow-hidden bg-white">
+      <div id="colossal-footer-name" class="font-editorial text-6xl sm:text-9xl font-black uppercase text-black tracking-tighter leading-none cursor-pointer inline-block transition-transform select-none">
+        Pedeni Akhil
+      </div>
+      
+      <!-- Footer Social Links & Copyright Bar -->
+      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 pt-12 mt-12 border-t border-black/10 font-mono text-xs text-slate-500 uppercase tracking-widest">
+        <div>AKHIL TECHNOLOGIES © 2026</div>
+        <div class="flex items-center gap-3">
+          <a href="https://instagram.com/pedeniakhil" target="_blank" class="hover:text-black transition-colors">Instagram</a>
+          <span>/</span>
+          <a href="https://github.com/pedeniakhil" target="_blank" class="hover:text-black transition-colors">GitHub</a>
+          <span>/</span>
+          <a href="https://instagram.com/pslakhil" target="_blank" class="hover:text-black transition-colors">@pslakhil</a>
+        </div>
+        <div>pedeniakhil.dpdns.org</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // 1. Luxury Loader Percentage Counter Simulation (Runs IMMEDIATELY with Safety Unlock)
+    let count = 0;
+    const loaderInterval = setInterval(() => {
+      count += Math.floor(Math.random() * 14) + 12;
+      if (count >= 100) {
+        count = 100;
+        clearInterval(loaderInterval);
+        setTimeout(() => {
+          const ldr = document.getElementById('loader');
+          if (ldr) ldr.classList.add('loaded');
+        }, 300);
+      }
+      const prog = document.getElementById('loader-progress');
+      if (prog) prog.style.width = count + '%';
+      const counterEl = document.getElementById('loader-counter');
+      if (counterEl) {
+        counterEl.textContent = (count < 10 ? '0' + count : count) + '%';
+      }
+    }, 45);
+
+    // Guaranteed Safety Unlock Fallback after 1 second
+    setTimeout(() => {
+      const ldr = document.getElementById('loader');
+      if (ldr && !ldr.classList.contains('loaded')) {
+        ldr.classList.add('loaded');
+      }
+    }, 1000);
+
+    // Custom Blending & Inverting Reticle Cursor with Physics Lerp (GPU Hardware Accelerated translate3d)
+    const cursor = document.getElementById('custom-cursor');
+    const ring = document.getElementById('cursor-ring');
+
+    let mouseX = -1000, mouseY = -1000;
+    let ringX = -1000, ringY = -1000;
+    let hasMoved = false;
+
+    if (cursor && ring) {
+      function updatePointerPos(e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursor.style.transform = `translate3d(${mouseX - 5}px, ${mouseY - 5}px, 0)`;
+
+        if (!hasMoved) {
+          hasMoved = true;
+          ringX = mouseX;
+          ringY = mouseY;
+          ring.style.transform = `translate3d(${ringX - 22}px, ${ringY - 22}px, 0)`;
+          cursor.style.opacity = '1';
+          ring.style.opacity = '1';
+        }
+      }
+
+      window.addEventListener('mousemove', updatePointerPos, { passive: true });
+      window.addEventListener('pointermove', updatePointerPos, { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        hasMoved = false;
+        cursor.style.opacity = '0';
+        ring.style.opacity = '0';
+      });
+
+      function animateRingLerp() {
+        if (hasMoved) {
+          ringX += (mouseX - ringX) * 0.28;
+          ringY += (mouseY - ringY) * 0.28;
+          ring.style.transform = `translate3d(${ringX - 22}px, ${ringY - 22}px, 0)`;
+        }
+        requestAnimationFrame(animateRingLerp);
+      }
+      requestAnimationFrame(animateRingLerp);
+
+      // Advanced Blending Lens & Dynamic Reticle Spotlight
+      document.addEventListener('mouseover', (e) => {
+        const target = e.target;
+        document.body.classList.remove('cursor-hover-text', 'cursor-hover-btn', 'cursor-hover-img');
+        ring.textContent = '';
+
+        if (target.tagName === 'IMG' || target.closest('img') || target.id === 'hero-portrait' || target.id === 'about-portrait') {
+          document.body.classList.add('cursor-hover-img');
+          ring.textContent = 'VIEW';
+        } else if (target.tagName === 'A' || target.tagName === 'BUTTON' || target.closest('a') || target.closest('button')) {
+          document.body.classList.add('cursor-hover-btn');
+          ring.textContent = 'EXPLORE';
+        } else if (
+          target.closest('h1') ||
+          target.closest('h2') ||
+          target.closest('h3') ||
+          target.closest('h4') ||
+          target.closest('blockquote') ||
+          target.closest('p') ||
+          target.closest('table') ||
+          target.closest('.font-editorial') ||
+          target.closest('.font-mono')
+        ) {
+          document.body.classList.add('cursor-hover-text');
+        }
+      });
+    }
+
+    // Lenis Smooth Scroll Synchronized with GSAP ScrollTrigger
+    const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+    lenis.on('scroll', (e) => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (window.scrollY / totalHeight) * 100;
+      const fill = document.getElementById('progress-fill');
+      if (fill) fill.style.width = progress + '%';
+      if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.update();
+      }
+    });
+
+    if (typeof gsap !== 'undefined') {
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    // GSAP ScrollTrigger Master Animation Suite with Load Entrance & Parallax Scrub
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      try {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Hero Load Entrance Animation (Left text slides from left, center image scales in, right text slides from right)
+        const heroLeft = document.querySelector('#hero .grid > div:nth-child(1)');
+        const heroImg = document.getElementById('hero-portrait');
+        const heroRight = document.querySelector('#hero .grid > div:nth-child(3)');
+
+        if (heroLeft) {
+          gsap.fromTo(heroLeft, 
+            { x: -120, opacity: 0 }, 
+            { x: 0, opacity: 1, duration: 1.3, ease: 'power3.out', delay: 0.2 }
+          );
+        }
+        if (heroImg) {
+          gsap.fromTo(heroImg, 
+            { scale: 0.75, opacity: 0, rotateY: -10 }, 
+            { scale: 1, opacity: 1, rotateY: 0, duration: 1.5, ease: 'back.out(1.3)', delay: 0.1 }
+          );
+        }
+        if (heroRight) {
+          gsap.fromTo(heroRight, 
+            { x: 120, opacity: 0 }, 
+            { x: 0, opacity: 1, duration: 1.3, ease: 'power3.out', delay: 0.2 }
+          );
+        }
+
+        // 2. Hero Scroll Parallax Scrub
+        if (heroLeft) {
+          gsap.to(heroLeft, {
+            y: -70, x: -30, opacity: 0.6,
+            scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 }
+          });
+        }
+        if (heroRight) {
+          gsap.to(heroRight, {
+            y: -70, x: 30, opacity: 0.6,
+            scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 }
+          });
+        }
+        if (heroImg) {
+          gsap.to(heroImg, {
+            scale: 1.15, y: 30,
+            scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1.2 }
+          });
+        }
+
+        // 3. Section 3D Perspective Depth Scrub (Scans & Recedes on Scroll Down/Up)
+        document.querySelectorAll('section, footer').forEach((sec) => {
+          if (sec.id === 'hero') return;
+          gsap.fromTo(sec, 
+            { scale: 0.92, opacity: 0.4, y: 40 },
+            { 
+              scale: 1, opacity: 1, y: 0, duration: 1, ease: 'power2.out',
+              scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top 40%', scrub: 1 }
+            }
+          );
+        });
+
+        // 4. About Section Founder Portrait & Quadrants Scrub
+        const aboutImg = document.getElementById('about-portrait');
+        if (aboutImg) {
+          gsap.fromTo(aboutImg,
+            { scale: 0.88, opacity: 0.5 },
+            { scale: 1, opacity: 1, scrollTrigger: { trigger: '#about', start: 'top 80%', end: 'top 30%', scrub: 1 } }
+          );
+        }
+
+        // 5. Skills Table Rows Scrub
+        const tableRows = document.querySelectorAll('#skills tbody tr');
+        if (tableRows.length) {
+          gsap.fromTo(tableRows,
+            { opacity: 0.2, y: 20 },
+            {
+              opacity: 1, y: 0, stagger: 0.06, duration: 0.8,
+              scrollTrigger: { trigger: '#skills table', start: 'top 85%', end: 'bottom 60%', scrub: 1 }
+            }
+          );
+        }
+
+        // 6. Featured Session PSL Card Scrub
+        const sessionCard = document.querySelector('#projects .shadow-xl');
+        if (sessionCard) {
+          gsap.fromTo(sessionCard,
+            { scale: 0.9, opacity: 0.3, y: 60 },
+            {
+              scale: 1, opacity: 1, y: 0, duration: 1,
+              scrollTrigger: { trigger: sessionCard, start: 'top 90%', end: 'top 40%', scrub: 1.2 }
+            }
+          );
+        }
+
+        // 7. Colossal Footer Name Letter Spacing Scrub
+        const colossalName = document.getElementById('colossal-footer-name');
+        if (colossalName) {
+          gsap.fromTo(colossalName,
+            { letterSpacing: '0.08em', opacity: 0.3, scale: 0.92 },
+            {
+              letterSpacing: '-0.04em', opacity: 1, scale: 1, duration: 1,
+              scrollTrigger: { trigger: 'footer', start: 'top 85%', end: 'bottom bottom', scrub: 1 }
+            }
+          );
+        }
+      } catch (err) {
+        console.warn('GSAP Animations running:', err);
+      }
+    }
+
+    // Category Switcher
+    const catData = {
+      '01': {
+        title: '01 — LEARNING JOURNEY',
+        items: [
+          { name: 'HTML5 & CSS3 Masterclass', desc: 'Semantic layout architecture & editorial typography' },
+          { name: 'JavaScript Async & DOM Logic', desc: 'Interactive state management & API integrations' },
+          { name: 'Java Object-Oriented Principles', desc: 'Core OOP concepts & algorithmic problem solving' },
+          { name: 'AI-Assisted Workflows', desc: 'Leveraging LLMs & AI tools for rapid prototyping' }
+        ]
+      },
+      '02': {
+        title: '02 — COMING SOON',
+        items: [
+          { name: 'AI Productivity Tools', desc: 'Intelligent web utilities automating daily workflows' },
+          { name: 'Smart Next-Gen Websites', desc: 'Dynamic AI-driven responsive web experiences' },
+          { name: 'Mobile Applications', desc: 'Native-feeling mobile apps for productivity & utilities' },
+          { name: 'Creative Digital Products', desc: 'Curated digital tools & founder templates' }
+        ]
+      },
+      '03': {
+        title: '03 — FUTURE VISION',
+        items: [
+          { name: 'Autonomous AI Platforms', desc: 'Scalable cloud-based AI agent networks' },
+          { name: 'SaaS Technology Products', desc: 'Enterprise-grade digital web & mobile software' },
+          { name: 'Akhil Technologies Innovations', desc: 'Foundational AI ecosystems built for tomorrow' }
+        ]
+      }
+    };
+
+    function switchCategory(id) {
+      ['01', '02', '03'].forEach(k => {
+        const btn = document.getElementById('tab-' + k);
+        if (k === id) {
+          btn.className = 'p-8 bg-white border-2 border-black text-left';
+        } else {
+          btn.className = 'p-8 bg-[#f4f4f0] border border-black/10 text-left opacity-70 hover:opacity-100';
+        }
+      });
+      const data = catData[id];
+      document.getElementById('cat-title').textContent = data.title;
+      document.getElementById('cat-items').innerHTML = data.items.map(item => `
+        <div class="p-6 bg-[#f4f4f0] border border-black/10">
+          <h4 class="font-editorial text-lg font-bold text-black mb-1">${item.name}</h4>
+          <p class="font-mono text-xs text-slate-600">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // Live Location & Time Badge Clock (Written from scratch)
+    function updateLiveClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) {
+        clockEl.textContent = `BHUBANESWAR, IN // ${h}:${m}:${s} IST`;
+      }
+    }
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+
+    // Primary & Secondary Email Copy Functions
+    function copyPrimaryEmail() {
+      navigator.clipboard.writeText('pedeniakhil@pedeniakhil.dpdns.org');
+      const btn = document.getElementById('copy-primary-btn');
+      if (btn) {
+        btn.textContent = 'COPIED!';
+        setTimeout(() => { btn.textContent = 'COPY'; }, 3000);
+      }
+    }
+
+    function copySecondaryEmail() {
+      navigator.clipboard.writeText('pslakhil@pedeniakhil.dpdns.org');
+      const btn = document.getElementById('copy-secondary-btn');
+      if (btn) {
+        btn.textContent = 'COPIED!';
+        setTimeout(() => { btn.textContent = 'COPY'; }, 3000);
+      }
+    }
+
+    // GSAP Colossal Footer Name Magnetic Hover & Bold Scale Animation
+    const footerName = document.getElementById('colossal-footer-name');
+    if (footerName && typeof gsap !== 'undefined') {
+      footerName.addEventListener('mouseenter', () => {
+        gsap.to(footerName, {
+          scale: 1.06,
+          letterSpacing: '0.02em',
+          textShadow: '0 15px 40px rgba(0,0,0,0.3)',
+          duration: 0.5,
+          ease: 'power3.out'
+        });
+      });
+
+      footerName.addEventListener('mouseleave', () => {
+        gsap.to(footerName, {
+          scale: 1,
+          x: 0,
+          y: 0,
+          letterSpacing: '-0.04em',
+          textShadow: 'none',
+          duration: 0.6,
+          ease: 'power3.out'
+        });
+      });
+
+      footerName.addEventListener('mousemove', (e) => {
+        const rect = footerName.getBoundingClientRect();
+        const mouseXRel = (e.clientX - rect.left - rect.width / 2) * 0.12;
+        const mouseYRel = (e.clientY - rect.top - rect.height / 2) * 0.12;
+    // React Bits 3D Holographic Card Mouse Tilt Effect
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        if (typeof gsap !== 'undefined') {
+          gsap.to(card, {
+            rotateY: (x / rect.width) * 14,
+            rotateX: -(y / rect.height) * 14,
+            transformPerspective: 1000,
+            ease: 'power1.out',
+            duration: 0.4
+          });
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        if (typeof gsap !== 'undefined') {
+          gsap.to(card, { rotateX: 0, rotateY: 0, ease: 'power2.out', duration: 0.6 });
+        }
+      });
+    });
+
+    // React Bits Spotlight Radial Gradient Card Glow
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // React Bits Magnetic Button Hover Effect
+    document.querySelectorAll('.magnetic-btn').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.35;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.35;
+        if (typeof gsap !== 'undefined') {
+          gsap.to(btn, { x, y, duration: 0.3, ease: 'power2.out' });
+        }
+      });
+      btn.addEventListener('mouseleave', () => {
+        if (typeof gsap !== 'undefined') {
+          gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'power2.out' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -60,7 +60,7 @@ export function Footer() {
     >
       <div
         ref={nameRef}
-        className="font-editorial text-3xl sm:text-9xl font-black uppercase text-black tracking-tighter leading-none cursor-pointer inline-block transition-transform select-none max-w-full break-words"
+        className="font-editorial text-2xl sm:text-7xl lg:text-9xl font-black uppercase text-black tracking-tighter leading-none cursor-pointer inline-block transition-transform select-none max-w-full break-words"
       >
         Pedeni Akhil
       </div>

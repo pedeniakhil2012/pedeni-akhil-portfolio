@@ -38,7 +38,7 @@ export function Skills() {
 
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4 sm:gap-6">
         <div>
-          <h2 className="font-heading text-3xl sm:text-6xl font-extrabold text-white uppercase leading-none">
+          <h2 className="font-heading text-2xl sm:text-5xl lg:text-6xl font-extrabold text-white uppercase leading-none break-words">
             TECHNICAL <span className="text-[#D9A441]">CAPABILITIES</span>
           </h2>
         </div>

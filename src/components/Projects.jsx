@@ -19,8 +19,8 @@ export function Projects() {
       <div className="mb-12 sm:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
         <div>
           <div className="font-mono text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest mb-2">[ 03 / 05 ] // PORTFOLIO SHOWCASE</div>
-          <h2 className="font-editorial text-3xl sm:text-6xl uppercase tracking-tight">
-            Crafting <span className="font-serif italic font-normal">Solutions</span> That Work
+          <h2 className="font-editorial text-2xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-black break-words">
+            Crafting <span className="font-serif italic font-normal text-slate-700">Solutions</span> That Work
           </h2>
         </div>
         <div className="font-mono text-[10px] sm:text-xs text-black font-bold uppercase tracking-widest border-b-2 border-black pb-1 self-start md:self-auto">

@@ -52,7 +52,7 @@ export function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="font-heading text-3xl sm:text-6xl font-extrabold text-white uppercase leading-none mb-5 sm:mb-6">
+          <h2 className="font-heading text-2xl sm:text-5xl lg:text-6xl font-extrabold text-white uppercase leading-none mb-5 sm:mb-6 break-words">
             LET'S CREATE <br />
             <span className="text-[#D9A441]">SOMETHING</span> <br />
             INNOVATIVE.

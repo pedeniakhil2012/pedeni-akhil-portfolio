@@ -21,7 +21,7 @@ export function Timeline() {
       </div>
 
       <div className="mb-10 sm:mb-16">
-        <h2 className="font-heading text-3xl sm:text-6xl font-extrabold text-white uppercase leading-none">
+        <h2 className="font-heading text-2xl sm:text-5xl lg:text-6xl font-extrabold text-white uppercase leading-none break-words">
           DEVELOPER <span className="text-[#D9A441]">EVOLUTION</span>
         </h2>
         <p className="text-xs sm:text-sm font-mono text-[#A0A0A0] mt-3 sm:mt-4 uppercase tracking-wider">

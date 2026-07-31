@@ -28,7 +28,7 @@ export function Vision() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="font-heading text-3xl sm:text-7xl font-black text-white uppercase leading-tight tracking-tight mb-6 sm:mb-8"
+          className="font-heading text-2xl sm:text-6xl lg:text-7xl font-black text-white uppercase leading-tight tracking-tight mb-6 sm:mb-8 break-words"
         >
           BUILDING <br />
           <span className="text-[#D9A441]">THE FUTURE</span> <br />

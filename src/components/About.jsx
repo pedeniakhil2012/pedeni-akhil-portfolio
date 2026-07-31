@@ -32,7 +32,7 @@ export function About() {
         {/* About Right Column: Editorial Headline & Manifesto */}
         <div className="lg:col-span-8 space-y-4 sm:space-y-6">
           <div className="font-mono text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest">[ 02 / 05 ] // BIOGRAPHY</div>
-          <h2 className="font-editorial text-2xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-tight text-black">
+          <h2 className="font-editorial text-xl sm:text-4xl lg:text-6xl uppercase tracking-tight leading-tight text-black break-words">
             Young AI Developer at the <span className="font-serif italic font-normal">Intersection</span> of Technology & Design
           </h2>
           <blockquote className="font-serif italic text-base sm:text-xl text-slate-700 leading-relaxed border-l-2 border-black pl-4 sm:pl-6">

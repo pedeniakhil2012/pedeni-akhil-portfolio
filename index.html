@@ -291,32 +291,32 @@
   </script>
 
   <!-- Minimal Luxury Editorial Loader -->
-  <div id="loader">
+  <div id="loader" class="p-4 sm:p-16">
     <!-- Top Metadata -->
-    <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-slate-400 border-b border-white/10 pb-4">
-      <div>PEDENI AKHIL // AKHIL TECHNOLOGIES</div>
-      <div>2026 EDITION</div>
+    <div class="flex items-center justify-between font-mono text-[9px] sm:text-xs uppercase tracking-widest text-slate-400 border-b border-white/10 pb-3 sm:pb-4">
+      <div class="truncate mr-2">PEDENI AKHIL // AKHIL TECHNOLOGIES</div>
+      <div class="flex-shrink-0">2026 EDITION</div>
     </div>
 
     <!-- Center Monogram Title -->
-    <div class="my-auto text-center space-y-4">
-      <div class="font-editorial text-8xl sm:text-9xl font-black text-white tracking-widest leading-none">
+    <div class="my-auto text-center space-y-3 sm:space-y-4">
+      <div class="font-editorial text-7xl sm:text-9xl font-black text-white tracking-widest leading-none">
         PA
       </div>
-      <div class="font-mono text-xs text-white/70 uppercase tracking-[0.35em]">
+      <div class="font-mono text-[9px] sm:text-xs text-white/70 uppercase tracking-[0.25em] sm:tracking-[0.35em]">
         STUDENT DEVELOPER • AI-POWERED CREATOR
       </div>
     </div>
 
     <!-- Bottom Progress & Digital Counter -->
-    <div class="border-t border-white/10 pt-6 flex items-end justify-between">
-      <div class="w-48 space-y-2">
-        <div class="font-mono text-[10px] text-slate-400 uppercase tracking-widest">INITIALIZING EXPERIENCE</div>
+    <div class="border-t border-white/10 pt-4 sm:pt-6 flex items-end justify-between gap-2">
+      <div class="w-32 sm:w-48 space-y-2">
+        <div class="font-mono text-[8px] sm:text-[10px] text-slate-400 uppercase tracking-widest truncate">INITIALIZING EXPERIENCE</div>
         <div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
           <div id="loader-progress" class="h-full bg-white w-0 transition-all duration-100"></div>
         </div>
       </div>
-      <div id="loader-counter" class="font-editorial text-6xl font-black text-white leading-none">
+      <div id="loader-counter" class="font-editorial text-3xl sm:text-6xl font-black text-white leading-none whitespace-nowrap flex-shrink-0">
         00%
       </div>
     </div>

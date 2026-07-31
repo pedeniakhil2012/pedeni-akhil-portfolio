@@ -177,16 +177,8 @@
       perspective: 1200px;
     }
 
-    /* Mobile Responsiveness & Touch Optimization: Flatten 3D transforms on mobile screens */
+    /* Mobile Responsiveness & Touch Optimization */
     @media (max-width: 768px) {
-      section, footer {
-        transform: none !important;
-        perspective: none !important;
-        transform-style: flat !important;
-      }
-      .tilt-card {
-        transform: none !important;
-      }
       #custom-cursor, #cursor-ring {
         display: none !important;
       }

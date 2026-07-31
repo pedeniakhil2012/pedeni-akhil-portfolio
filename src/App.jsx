@@ -18,11 +18,22 @@ export default function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const lenis = initLenisScroll();
-    return () => {
-      lenis.destroy();
-    };
-  }, []);
+    if (!loading) {
+      const lenis = initLenisScroll();
+      // Force ScrollTrigger to calculate exact offsets once loader is gone
+      setTimeout(() => {
+        if (typeof window !== 'undefined' && window.ScrollTrigger) {
+          window.ScrollTrigger.refresh();
+        }
+      }, 300);
+
+      return () => {
+        if (lenis && typeof lenis.destroy === 'function') {
+          lenis.destroy();
+        }
+      };
+    }
+  }, [loading]);
 
   return (
     <div className="relative min-h-screen bg-[#f4f4f0] text-black font-sans selection:bg-[#000000] selection:text-[#ffffff] overflow-x-hidden">

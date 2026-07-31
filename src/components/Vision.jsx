@@ -4,7 +4,14 @@ import { FOUNDER_INFO } from '../data/portfolioData';
 
 export function Vision() {
   return (
-    <section id="vision" className="relative py-20 sm:py-32 px-4 sm:px-6 max-w-7xl mx-auto text-center z-10">
+    <motion.section
+      id="vision"
+      initial={{ opacity: 0, scale: 0.86, y: 70 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.15 }}
+      transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
+      className="relative py-20 sm:py-32 px-4 sm:px-6 max-w-7xl mx-auto text-center z-10"
+    >
       {/* Background Gold Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-[#D9A441]/10 blur-3xl pointer-events-none"></div>
 
@@ -45,6 +52,6 @@ export function Vision() {
           <span className="text-[#D9A441]">AKHIL TECHNOLOGIES INC.</span>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

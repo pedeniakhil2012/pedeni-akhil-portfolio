@@ -1,10 +1,17 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
 export function Hero() {
   const heroPic = "./images/pic1.webp";
 
   return (
-    <section id="hero" className="relative py-12 sm:py-20 px-4 sm:px-12 border-b border-black/10">
+    <motion.section
+      id="hero"
+      initial={{ opacity: 0, scale: 0.9, y: 30 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: 0.9, ease: [0.25, 1, 0.5, 1] }}
+      className="relative py-12 sm:py-20 px-4 sm:px-12 border-b border-black/10"
+    >
       
       {/* Metadata Row */}
       <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 font-mono text-[9px] sm:text-[11px] text-slate-500 uppercase tracking-widest pb-4 sm:pb-8 mb-6 sm:mb-8 border-b border-black/10">
@@ -59,6 +66,6 @@ export function Hero() {
           <div className="text-black font-bold">Founder of Akhil Technologies</div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

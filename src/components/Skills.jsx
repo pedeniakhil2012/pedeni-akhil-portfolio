@@ -20,7 +20,14 @@ export function Skills() {
   };
 
   return (
-    <section id="skills" className="relative py-20 sm:py-32 px-4 sm:px-6 max-w-7xl mx-auto z-10">
+    <motion.section
+      id="skills"
+      initial={{ opacity: 0, scale: 0.86, y: 70 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.15 }}
+      transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
+      className="relative py-20 sm:py-32 px-4 sm:px-6 max-w-7xl mx-auto z-10"
+    >
       {/* Section Header */}
       <div className="flex items-center gap-3 mb-4 sm:mb-6">
         <span className="w-8 h-[1px] bg-[#D9A441]"></span>
@@ -76,6 +83,6 @@ export function Skills() {
           </motion.div>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 }

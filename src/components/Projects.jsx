@@ -8,7 +8,14 @@ export function Projects() {
   const currentCategoryData = EXPERIMENTS_CATEGORIES.find((cat) => cat.id === activeCategory) || EXPERIMENTS_CATEGORIES[0];
 
   return (
-    <section id="projects" className="py-16 sm:py-24 px-4 sm:px-12 border-b border-black/10">
+    <motion.section
+      id="projects"
+      initial={{ opacity: 0, scale: 0.86, y: 70 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.15 }}
+      transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
+      className="py-16 sm:py-24 px-4 sm:px-12 border-b border-black/10"
+    >
       <div className="mb-12 sm:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
         <div>
           <div className="font-mono text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest mb-2">[ 03 / 05 ] // PORTFOLIO SHOWCASE</div>
@@ -110,6 +117,6 @@ export function Projects() {
           </div>
         </motion.div>
       </AnimatePresence>
-    </section>
+    </motion.section>
   );
 }

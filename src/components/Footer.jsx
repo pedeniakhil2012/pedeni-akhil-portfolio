@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { FOUNDER_INFO } from '../data/portfolioData';
 
@@ -50,7 +51,13 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="py-16 sm:py-24 px-4 sm:px-12 text-center overflow-hidden bg-white">
+    <motion.footer
+      initial={{ opacity: 0, scale: 0.86, y: 70 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.15 }}
+      transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
+      className="py-16 sm:py-24 px-4 sm:px-12 text-center overflow-hidden bg-white"
+    >
       <div
         ref={nameRef}
         className="font-editorial text-4xl sm:text-9xl font-black uppercase text-black tracking-tighter leading-none cursor-pointer inline-block transition-transform select-none"
@@ -70,6 +77,6 @@ export function Footer() {
         </div>
         <div>pedeniakhil.dpdns.org</div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }

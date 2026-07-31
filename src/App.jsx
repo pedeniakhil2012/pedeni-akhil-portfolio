@@ -36,7 +36,7 @@ export default function App() {
   }, [loading]);
 
   return (
-    <div className="relative min-h-screen bg-[#f4f4f0] text-black font-sans selection:bg-[#000000] selection:text-[#ffffff] overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#f4f4f0] text-black font-sans selection:bg-[#000000] selection:text-[#ffffff]">
       {/* Minimal Luxury Editorial Loader */}
       <AnimatePresence mode="wait">
         {loading && <Loader key="loader" onFinish={() => setLoading(false)} />}

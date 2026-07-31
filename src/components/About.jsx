@@ -9,9 +9,9 @@ export function About() {
       id="about"
       initial={{ opacity: 0, scale: 0.86, y: 70 }}
       whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.15 }}
+      viewport={{ once: false, amount: 0.1 }}
       transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
-      className="py-16 sm:py-24 px-4 sm:px-12 border-b border-black/10"
+      className="py-10 sm:py-24 px-3 sm:px-12 border-b border-black/10 overflow-hidden"
     >
       <div className="grid lg:grid-cols-12 gap-8 sm:gap-12 items-center mb-12 sm:mb-16">
         {/* About Left Column: Pic 2 from images folder */}

@@ -52,7 +52,7 @@ export default function App() {
       <Navbar />
 
       {/* Main Editorial Content Container */}
-      <div className="max-w-7xl mx-auto border-x border-black/10 mt-16 bg-[#f4f4f0]">
+      <div className="max-w-7xl mx-auto sm:border-x border-black/10 mt-12 sm:mt-16 bg-[#f4f4f0]">
         <Hero />
         <About />
         <Skills />

@@ -54,13 +54,13 @@ export function Footer() {
     <motion.footer
       initial={{ opacity: 0, scale: 0.86, y: 70 }}
       whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.15 }}
+      viewport={{ once: false, amount: 0.1 }}
       transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
-      className="py-16 sm:py-24 px-4 sm:px-12 text-center overflow-hidden bg-white"
+      className="py-12 sm:py-24 px-3 sm:px-12 text-center overflow-hidden bg-white"
     >
       <div
         ref={nameRef}
-        className="font-editorial text-4xl sm:text-9xl font-black uppercase text-black tracking-tighter leading-none cursor-pointer inline-block transition-transform select-none"
+        className="font-editorial text-3xl sm:text-9xl font-black uppercase text-black tracking-tighter leading-none cursor-pointer inline-block transition-transform select-none max-w-full break-words"
       >
         Pedeni Akhil
       </div>

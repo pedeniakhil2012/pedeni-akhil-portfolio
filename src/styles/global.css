@@ -11,15 +11,25 @@
   --accent-gold: #D9A441;
 }
 
-html {
+html, body {
   background-color: var(--bg-editorial);
   color: var(--text-dark);
-  overflow-x: hidden;
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+  width: 100% !important;
+  position: relative;
   font-family: 'Outfit', sans-serif;
 }
 
-section {
-  scroll-margin-top: 80px;
+#root, main, section, header, footer {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+img, video, canvas, iframe {
+  max-width: 100% !important;
+  height: auto;
 }
 
 /* Hairline Editorial Grid System */

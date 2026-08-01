@@ -12,6 +12,8 @@ import { Vision } from './components/Vision';
 import { Timeline } from './components/Timeline';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { FluidCanvas } from './components/reactbits/FluidCanvas';
+import { CurvedLoop } from './components/reactbits/CurvedLoop';
 import { initLenisScroll } from './animations/gsap';
 
 export default function App() {
@@ -54,6 +56,7 @@ export default function App() {
       {/* Main Editorial Content Container */}
       <div className="max-w-7xl mx-auto sm:border-x border-black/10 mt-12 sm:mt-16 bg-[#f4f4f0]">
         <Hero />
+        <CurvedLoop speed={18} text="✦ PEDENI AKHIL ✦ STUDENT DEVELOPER ✦ AI CREATOR ✦ AKHIL TECHNOLOGIES ✦" />
         <About />
         <Skills />
         <Projects />

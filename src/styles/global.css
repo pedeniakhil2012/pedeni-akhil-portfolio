@@ -11,6 +11,58 @@
   --accent-gold: #D9A441;
 }
 
+html.dark,
+html.dark body,
+body.dark,
+body.dark-mode,
+.dark section,
+.dark footer {
+  background-color: #0a0a0a !important;
+  color: #ffffff !important;
+}
+
+.dark div.max-w-7xl,
+.dark section,
+.dark footer {
+  background-color: #0a0a0a !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.dark header {
+  background-color: rgba(10, 10, 10, 0.95) !important;
+  border-color: rgba(217, 164, 65, 0.3) !important;
+}
+
+.dark nav a, .dark header a, .dark header span {
+  color: #ffffff !important;
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark .font-editorial,
+.dark .font-serif,
+.dark p,
+.dark td,
+.dark th,
+.dark blockquote {
+  color: #ffffff !important;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-600,
+.dark .text-slate-700,
+.dark .text-slate-800,
+.dark .text-black {
+  color: #e5e7eb !important;
+}
+
+.dark .bg-white,
+.dark .bg-\[\#f4f4f0\] {
+  background-color: #121212 !important;
+}
+
 html, body {
   background-color: var(--bg-editorial);
   color: var(--text-dark);
@@ -53,7 +105,33 @@ img, video, canvas, iframe {
   border-left: 1px solid var(--border-line);
 }
 
-/* Giant Editorial Typography */
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes spin360 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spin-badge-css {
+  animation: spin360 10s linear infinite !important;
+  transform-origin: center center !important;
+  will-change: transform;
+}
+
+.animate-marquee-scroll {
+  display: flex !important;
+  width: max-content !important;
+  animation: marqueeScroll 18s linear infinite !important;
+  will-change: transform;
+}
+
+.animate-spin-infinite {
+  animation: spinInfinite 12s linear infinite !important;
+  will-change: transform;
+}
 .font-editorial {
   font-family: 'Syne', sans-serif !important;
   font-weight: 900 !important;

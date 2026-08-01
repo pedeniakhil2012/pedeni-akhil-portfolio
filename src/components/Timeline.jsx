@@ -6,11 +6,11 @@ export function Timeline() {
   return (
     <motion.section
       id="timeline"
-      initial={{ opacity: 0, scale: 0.86, y: 70 }}
-      whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.1 }}
-      transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
-      className="relative py-12 sm:py-32 px-3 sm:px-6 max-w-7xl mx-auto z-10 overflow-hidden"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
+      className="relative py-12 sm:py-32 px-3 sm:px-6 max-w-7xl mx-auto z-10 overflow-hidden bg-[#121212] text-white"
     >
       {/* Section Label */}
       <div className="flex items-center gap-3 mb-4 sm:mb-6">

@@ -1,24 +1,49 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { EXPERIMENTS_CATEGORIES } from '../data/portfolioData';
+import { ExternalLink, Sparkles, Folder, Flame, Layers } from 'lucide-react';
+import { EXPERIMENTS_CATEGORIES, FEATURED_PROJECTS } from '../data/portfolioData';
+import { StackCards } from './reactbits/StackCards';
 
 export function Projects() {
-  const [activeCategory, setActiveCategory] = useState("01");
+  const [activeCategory, setActiveCategory] = useState("fullstack");
 
   const currentCategoryData = EXPERIMENTS_CATEGORIES.find((cat) => cat.id === activeCategory) || EXPERIMENTS_CATEGORIES[0];
+
+  const stackProjectItems = [
+    {
+      id: 'p1',
+      title: 'SESSION PSL VAULT',
+      description: 'The ultimate encrypted vault for Session IDs and Recovery Phrases. Highly available, anonymous security.',
+      tags: ['REACT', 'ENCRYPTION', 'CLOUDFLARE', 'SECURITY']
+    },
+    {
+      id: 'p2',
+      title: 'AI PORTFOLIO OS',
+      description: 'Luxury editorial web application with GSAP physics, Lenis smooth scrolling, and custom AI components.',
+      tags: ['VITE', 'TAILWIND', 'GSAP', 'FRAMER MOTION']
+    },
+    {
+      id: 'p3',
+      title: 'VISION CREATIVE LAB',
+      description: 'Generative AI experimentation hub exploring autonomous agent design and neural canvas rendering.',
+      tags: ['JAVA', 'PYTHON', 'AI WORKFLOWS', 'CANVAS']
+    }
+  ];
 
   return (
     <motion.section
       id="projects"
-      initial={{ opacity: 0, scale: 0.86, y: 70 }}
-      whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.1 }}
-      transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
-      className="py-10 sm:py-24 px-3 sm:px-12 border-b border-black/10 overflow-hidden"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
+      className="py-10 sm:py-24 px-3 sm:px-12 border-b border-black/10 overflow-hidden bg-[#f4f4f0]"
     >
       <div className="mb-12 sm:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
         <div>
-          <div className="font-mono text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest mb-2">[ 03 / 05 ] // PORTFOLIO SHOWCASE</div>
+          <div className="font-mono text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest mb-2">
+            [ 03 / 05 ] // PORTFOLIO SHOWCASE
+          </div>
           <h2 className="font-editorial text-2xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-black break-words">
             Crafting <span className="font-serif italic font-normal text-slate-700">Solutions</span> That Work
           </h2>
@@ -26,6 +51,15 @@ export function Projects() {
         <div className="font-mono text-[10px] sm:text-xs text-black font-bold uppercase tracking-widest border-b-2 border-black pb-1 self-start md:self-auto">
           LIVE DEPLOYMENTS & PROTOTYPES
         </div>
+      </div>
+
+      {/* 3D INTERACTIVE CARD STACK COMPONENT */}
+      <div className="mb-16 py-6 border-y border-black/10">
+        <div className="text-center font-mono text-xs uppercase tracking-widest text-slate-500 mb-6 flex items-center justify-center gap-2">
+          <Layers className="w-4 h-4 text-[#D9A441]" />
+          <span>REACT BITS // 3D INTERACTIVE CARD STACK</span>
+        </div>
+        <StackCards items={stackProjectItems} />
       </div>
 
       {/* FEATURED DEPLOYED PROJECT CARD: SESSION PSL */}

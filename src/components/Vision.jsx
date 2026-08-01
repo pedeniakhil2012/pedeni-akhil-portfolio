@@ -1,25 +1,26 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FOUNDER_INFO } from '../data/portfolioData';
+import { ShinyText } from './reactbits/ShinyText';
 
 export function Vision() {
   return (
     <motion.section
       id="vision"
-      initial={{ opacity: 0, scale: 0.86, y: 70 }}
-      whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.1 }}
-      transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
-      className="relative py-12 sm:py-32 px-3 sm:px-6 max-w-7xl mx-auto text-center z-10 overflow-hidden"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
+      className="relative py-12 sm:py-32 px-3 sm:px-6 max-w-7xl mx-auto text-center z-10 overflow-hidden bg-[#0a0a0a] text-white"
     >
       {/* Background Gold Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-[#D9A441]/10 blur-3xl pointer-events-none"></div>
 
       <div className="relative gold-card rounded-3xl p-8 sm:p-20 border-2 border-[#D9A441]/30 max-w-5xl mx-auto overflow-hidden">
         
-        {/* Editorial Subtitle */}
-        <div className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-[#111111] border border-[#D9A441]/40 text-[#D9A441] text-[10px] sm:text-xs font-mono uppercase tracking-[0.3em] mb-6 sm:mb-8">
-          <span>FOUNDER'S VISION</span>
+        {/* Editorial Subtitle with ReactBits ShinyText */}
+        <div className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-[#111111] border border-[#D9A441]/40 text-xs font-mono uppercase tracking-[0.3em] mb-6 sm:mb-8">
+          <ShinyText text="FOUNDER'S VISION" speed={3} />
         </div>
 
         {/* Large Headline Statement */}

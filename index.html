@@ -965,15 +965,74 @@
           </div>
         </div>
 
-        <!-- About Right Column: Editorial Headline & Manifesto -->
+        <!-- About Right Column: Personal Autobiography & Academic Dossier -->
         <div class="lg:col-span-8 space-y-6">
-          <div class="font-mono text-xs text-slate-500 uppercase tracking-widest">[ 02 / 05 ] // BIOGRAPHY</div>
-          <h2 class="font-editorial text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-tight text-black">
-            Young AI Developer at the <span class="font-serif italic font-normal">Intersection</span> of Technology & Design
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="font-mono text-xs text-slate-500 uppercase tracking-widest">[ 02 / 05 ] // AUTOBIOGRAPHY</div>
+            <div class="font-mono text-[10px] uppercase tracking-widest px-3 py-1 bg-white border border-black/15 rounded-full text-black font-bold">
+              AGE: <span id="auto-age">14</span> YRS • DOB: 11 APR 2012
+            </div>
+          </div>
+
+          <h2 class="font-editorial text-3xl sm:text-5xl uppercase tracking-tight leading-tight text-black">
+            Pedeni Akhil <span class="font-serif italic font-normal">— Autobiography</span>
           </h2>
-          <blockquote class="font-serif italic text-lg sm:text-xl text-slate-700 leading-relaxed border-l-2 border-black pl-6">
-            "Pedeni Akhil is a student developer exploring artificial intelligence, web development, and creative technology. Using AI-powered tools, he creates modern digital experiences and continuously learns new technologies to build the future."
-          </blockquote>
+
+          <p class="font-sans text-sm sm:text-base text-slate-700 leading-relaxed">
+            I am <strong class="text-black">Pedeni Akhil</strong> from <strong class="text-black">Bhubaneswar, India</strong>, currently studying in <strong class="text-black">Class 9, Section B</strong> at <strong class="text-black">Venkateshwar English Medium School, Unit-IV</strong>. My coding journey began back in <strong class="text-black">Class 3–4</strong>, driven by a deep curiosity for computers and how software works. Outside academics and coding, I enjoy listening to music, occasional gaming, and continuously learning new technologies. My ultimate ambition is to serve through the <strong class="text-black">NDA</strong> and build my own <strong class="text-black">AI Company</strong>.
+          </p>
+
+          <!-- Structured Personal Dossier Grid -->
+          <div class="grid sm:grid-cols-2 gap-3 pt-2 font-mono text-xs">
+            <div class="p-4 bg-white border border-black/10 rounded-lg">
+              <span class="text-[10px] text-slate-500 uppercase tracking-widest block mb-1">Full Name &amp; Age</span>
+              <span class="font-bold text-black">Pedeni Akhil (<span id="auto-age-inline">14</span> Years)</span>
+            </div>
+            <div class="p-4 bg-white border border-black/10 rounded-lg">
+              <span class="text-[10px] text-slate-500 uppercase tracking-widest block mb-1">Date of Birth &amp; City</span>
+              <span class="font-bold text-black">11 April 2012 • Bhubaneswar, India</span>
+            </div>
+            <div class="p-4 bg-white border border-black/10 rounded-lg">
+              <span class="text-[10px] text-slate-500 uppercase tracking-widest block mb-1">School &amp; Class</span>
+              <span class="font-bold text-black">Venkateshwar English Medium School, Unit-IV (Class 9 B)</span>
+            </div>
+            <div class="p-4 bg-white border border-black/10 rounded-lg">
+              <span class="text-[10px] text-slate-500 uppercase tracking-widest block mb-1">Favorite Subject &amp; Coding Start</span>
+              <span class="font-bold text-black">Computer • Started in Class 3–4</span>
+            </div>
+            <div class="p-4 bg-white border border-black/10 rounded-lg">
+              <span class="text-[10px] text-slate-500 uppercase tracking-widest block mb-1">Interests &amp; Hobbies</span>
+              <span class="font-bold text-black">Music, Gaming, Coding &amp; Studying</span>
+            </div>
+            <div class="p-4 bg-white border border-black/10 rounded-lg">
+              <span class="text-[10px] text-slate-500 uppercase tracking-widest block mb-1">Languages Spoken</span>
+              <span class="font-bold text-black">English, Telugu, Hindi • Odia (Conversational)</span>
+            </div>
+            <div class="sm:col-span-2 p-4 bg-white border border-black/10 rounded-lg">
+              <span class="text-[10px] text-slate-500 uppercase tracking-widest block mb-1">Future Goal &amp; Ambition</span>
+              <span class="font-bold text-black">NDA &amp; Founding an Own AI Company</span>
+            </div>
+          </div>
+
+          <script>
+            // Auto-calculate age from DOB: 11 April 2012 (updates automatically on birthday)
+            (function updateAutoAge() {
+              const birthYear = 2012;
+              const birthMonth = 4; // April (1-12)
+              const birthDay = 11;
+              const now = new Date();
+              let age = now.getFullYear() - birthYear;
+              const currentMonth = now.getMonth() + 1;
+              const currentDay = now.getDate();
+              if (currentMonth < birthMonth || (currentMonth === birthMonth && currentDay < birthDay)) {
+                age -= 1;
+              }
+              const ageEl = document.getElementById('auto-age');
+              const ageInlineEl = document.getElementById('auto-age-inline');
+              if (ageEl) ageEl.textContent = String(age);
+              if (ageInlineEl) ageInlineEl.textContent = String(age);
+            })();
+          </script>
         </div>
       </div>
 

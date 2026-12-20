@@ -7,11 +7,11 @@ export const FOUNDER_INFO = {
   emailSecondary: "pslakhil@pedeniakhil.dpdns.org",
   socialsPrimary: {
     instagram: "https://instagram.com/pedeniakhil",
-    github: "https://github.com/pedeniakhil"
+    github: "https://github.com/pedeniakhil2012"
   },
   socialsSecondary: {
     instagram: "https://instagram.com/pslakhil",
-    github: "https://github.com/pslakhil"
+    github: "https://github.com/pedeniakhil2012"
   },
   heroHeadline: [
     "PEDENI",

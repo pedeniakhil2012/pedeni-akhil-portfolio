@@ -91,7 +91,7 @@ export function Contact() {
             </span>
             <div className="flex items-center gap-3">
               {[
-                { icon: Github, label: "GitHub", href: "https://github.com" },
+                { icon: Github, label: "GitHub", href: "https://github.com/pedeniakhil2012" },
                 { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
                 { icon: Mail, label: "Email", href: `mailto:${emailAddress}` }
               ].map((item, idx) => (

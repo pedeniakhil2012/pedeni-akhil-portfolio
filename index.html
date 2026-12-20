@@ -1195,6 +1195,65 @@
         </div>
       </div>
 
+      <!-- FEATURED DEPLOYED PROJECT CARD 02: HIKEMUSIC -->
+      <div class="mb-16 bg-white border-2 border-black p-8 sm:p-12 relative overflow-hidden group shadow-xl tilt-card spotlight-card">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="space-y-4 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-widest text-slate-500">
+              <span class="px-3 py-1 bg-black text-white font-bold rounded-sm">FEATURED DEPLOYMENT</span>
+              <span>// MOBILE &amp; DESKTOP APP</span>
+            </div>
+            <h3 class="font-editorial text-3xl sm:text-5xl font-black text-black uppercase tracking-tight">
+              HikeMusic
+            </h3>
+            <div class="font-serif italic text-lg sm:text-xl text-slate-800 font-semibold">
+              "Pure music. Zero noise. Built for Android &amp; Windows."
+            </div>
+            <p class="font-mono text-xs text-slate-600 leading-relaxed">
+              HikeMusic is an open-source Android and Windows Desktop music streaming and offline player engineered for audiophiles. It delivers pitch-preserved custom playback speed (0.25x–2.50x), a 5-band parametric equalizer, Dolby Atmos spatial audio virtualization, and live time-synced LRCLIB lyrics with zero external server dependencies.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 font-mono text-[10px] uppercase tracking-wider">
+              <span class="px-2.5 py-1 bg-[#f4f4f0] border border-black/15 text-black font-semibold">Kotlin</span>
+              <span class="px-2.5 py-1 bg-[#f4f4f0] border border-black/15 text-black font-semibold">Jetpack Compose</span>
+              <span class="px-2.5 py-1 bg-[#f4f4f0] border border-black/15 text-black font-semibold">Media3 ExoPlayer</span>
+              <span class="px-2.5 py-1 bg-[#f4f4f0] border border-black/15 text-black font-semibold">Electron</span>
+              <span class="px-2.5 py-1 bg-[#f4f4f0] border border-black/15 text-black font-semibold">React 19</span>
+              <span class="px-2.5 py-1 bg-[#f4f4f0] border border-black/15 text-black font-semibold">Astryx Design System</span>
+              <span class="px-2.5 py-1 bg-[#f4f4f0] border border-black/15 text-black font-semibold">Web Audio API</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 pt-3 font-mono text-xs">
+              <a href="https://hikkemusic.dpdns.org" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 bg-black text-white font-bold uppercase tracking-wider hover:bg-slate-800 transition-colors inline-flex items-center gap-2 magnetic-btn">
+                <span>LAUNCH HIKEMUSIC</span>
+                <span>↗</span>
+              </a>
+              <a href="https://github.com/pedeniakhil2012/HikeMusic" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 bg-[#f4f4f0] border border-black/20 hover:border-black text-black font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2">
+                <span>GITHUB REPO</span>
+                <span>↗</span>
+              </a>
+              <span class="text-slate-500 font-semibold">hikkemusic.dpdns.org</span>
+            </div>
+          </div>
+
+          <!-- Audio Player Visual Badge -->
+          <div class="w-full lg:w-80 h-52 bg-[#000000] text-white p-6 rounded-xl border border-black flex flex-col justify-between font-mono text-xs shadow-2xl relative">
+            <div class="flex justify-between items-center text-slate-400 text-[10px] tracking-widest">
+              <span>MOBILE &amp; DESKTOP</span>
+              <span class="flex items-center gap-1 text-emerald-400 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                LIVE
+              </span>
+            </div>
+            <div>
+              <div class="font-editorial text-2xl font-black text-white tracking-widest">HIKEMUSIC</div>
+              <div class="text-[10px] text-slate-400 mt-1">AUDIOPHILE STREAMING &amp; OFFLINE PLAYER</div>
+            </div>
+            <div class="text-[9px] text-slate-400 truncate border-t border-white/10 pt-2">
+              HTTPS://HIKKEMUSIC.DPDNS.ORG
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Category Filter Tabs -->
       <div class="grid md:grid-cols-3 gap-6 mb-12">
         <button onclick="switchCategory('01')" id="tab-01" class="p-8 bg-white border-2 border-black text-left">
@@ -1875,7 +1934,7 @@
         } else if (cmd === 'skills') {
           resp.textContent = 'HTML5, CSS3, JavaScript, Java, React, Vite, TailwindCSS, AI Integration, Cloudflare Pages.';
         } else if (cmd === 'projects') {
-          resp.textContent = '1. Session PSL App (Akhil Tech) | 2. AI Portfolio Engine | 3. Reticle UI Design System.';
+          resp.textContent = '1. Session PSL App (session-psl.pages.dev) | 2. HikeMusic (hikkemusic.dpdns.org) | 3. AI Portfolio Engine.';
         } else if (cmd === 'contact') {
           resp.textContent = 'Email: pedeniakhil@pedeniakhil.dpdns.org | Instagram: @pedeniakhil';
         } else if (cmd === 'theme') {

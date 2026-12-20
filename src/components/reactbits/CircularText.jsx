@@ -40,7 +40,7 @@ export function CircularText({
       </div>
 
       {/* Center Monogram Emblem */}
-      <div className="absolute inset-0 m-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-editorial font-black text-xs sm:text-sm shadow-xl border border-white/20 dark:border-black/20">
+      <div className="circular-badge-center absolute inset-0 m-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-editorial font-black text-xs sm:text-sm shadow-xl border border-white/20 dark:border-black/20">
         PA
       </div>
     </div>

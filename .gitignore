@@ -4,12 +4,16 @@ logs
 npm-debug.log*
 
 # Dependencies
-node_modules
+node_modules/
 .pnpm-store
 
-# Production build
-dist
-dist-ssr
+# Production & Android/Desktop build outputs
+build/
+dist/
+dist-ssr/
+*.apk
+.gradle/
+local.properties
 
 # Local env files
 .env

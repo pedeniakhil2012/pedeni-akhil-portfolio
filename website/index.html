@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedeni Akhil // Akhil Technologies — Release &amp; Project Hub</title>
+  <meta name="description" content="Official project overview, features, and release download dashboard for Pedeni Akhil // Akhil Technologies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('akhil-pages-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">PA</span>
+        <span class="brand-text">
+          <strong>Pedeni Akhil</strong>
+          <small>Akhil Technologies</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#releases">Releases</a>
+        <a href="https://github.com/pedeniakhil2012/pedeni-akhil-portfolio" target="_blank" rel="noopener noreferrer" class="nav-repo">GitHub ↗</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle dark and light mode" title="Toggle Dark/Light Mode">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero / Overview -->
+    <section id="overview" class="hero container">
+      <div class="hero-badge">STUDENT DEVELOPER // AI CREATOR // BHUBANESWAR, IN</div>
+      <h1>Akhil Technologies <span>Portfolio &amp; Release Hub</span></h1>
+      <p class="hero-lead">
+        A high-fashion editorial &amp; glassmorphic portfolio engineered for Pedeni Akhil—blending kinetic typography, Lenis physics scrolling, GSAP animations, and a 3-way theme system (Light, OLED Dark, and Glassy UI).
+      </p>
+
+      <div class="hero-actions">
+        <a id="primary-download-btn" href="https://github.com/pedeniakhil2012/pedeni-akhil-portfolio/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <span id="primary-download-text">Download Latest Release</span>
+          <span>↓</span>
+        </a>
+        <a href="https://github.com/pedeniakhil2012/pedeni-akhil-portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <span>View GitHub Repository</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-card">
+          <span class="meta-label">Latest Version</span>
+          <strong id="hero-version" class="mono">Checking…</strong>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Package Size</span>
+          <strong id="hero-size" class="mono">—</strong>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Featured App</span>
+          <strong><a href="https://session-psl.pages.dev" target="_blank" rel="noopener noreferrer">Session PSL ↗</a></strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">[ 01 / ARCHITECTURE ]</span>
+        <h2>Core Features</h2>
+      </div>
+
+      <div class="features-grid">
+        <article class="card">
+          <div class="card-num">01</div>
+          <h3>3-Way Theme Engine</h3>
+          <p>Switch seamlessly between Classic Editorial Light, OLED Dark Mode, and a translucent White Glassy UI with ambient floating mesh gradients.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">02</div>
+          <h3>Lenis &amp; GSAP Motion</h3>
+          <p>60fps exponential smooth scrolling synchronized with bidirectional Out-to-In scroll reveals, 3D card tilt, and magnetic button physics.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">03</div>
+          <h3>Interactive CLI &amp; Proximity</h3>
+          <p>Built-in developer terminal modal, variable cursor proximity footer typography, and live Bhubaneswar IST telemetry.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">04</div>
+          <h3>Direct Mailto &amp; Showcase</h3>
+          <p>Pre-filled consultation transmission forms and featured deployment showcase for Session PSL (session-psl.pages.dev).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Releases / Download Dashboard -->
+    <section id="releases" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">[ 02 / DISTRIBUTION ]</span>
+        <h2>Latest GitHub Release</h2>
+      </div>
+
+      <div class="release-panel card">
+        <div class="release-top">
+          <div>
+            <div class="release-tag-row">
+              <span id="release-tag" class="tag-pill mono">Loading…</span>
+              <span id="release-date" class="release-date mono"></span>
+            </div>
+            <h3 id="release-title" class="release-title">Fetching latest release from GitHub…</h3>
+          </div>
+          <a id="release-github-link" href="https://github.com/pedeniakhil2012/pedeni-akhil-portfolio/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            All Releases ↗
+          </a>
+        </div>
+
+        <div id="release-assets" class="assets-list">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="release-notes-box">
+          <div class="notes-header mono">RELEASE NOTES</div>
+          <div id="release-notes" class="release-notes">
+            Connecting to <code>api.github.com/repos/pedeniakhil2012/pedeni-akhil-portfolio/releases/latest</code>…
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>AKHIL TECHNOLOGIES © 2026 — PEDENI AKHIL</span>
+      <div class="footer-links">
+        <a href="https://github.com/pedeniakhil2012/pedeni-akhil-portfolio" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://instagram.com/pedeniakhil" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="mailto:pedeniakhil@pedeniakhil.dpdns.org">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

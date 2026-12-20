@@ -39,7 +39,8 @@ export function VariableProximity({
         letterEl.style.transform = `scale(${scale}) translateY(${translateY}px)`;
         letterEl.style.transition = 'transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1)';
         const isDark = document.documentElement.classList.contains('dark');
-        letterEl.style.color = isDark ? '#ffffff' : '#000000';
+        const isGlass = document.documentElement.classList.contains('glass');
+        letterEl.style.color = isDark ? '#ffffff' : (isGlass ? '#0f172a' : '#000000');
       } else {
         letterEl.style.transform = `scale(1) translateY(0px)`;
         letterEl.style.transition = 'transform 0.35s ease-out, color 0.35s ease-out';

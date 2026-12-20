@@ -129,32 +129,42 @@
     .animation-delay-4000 { animation-delay: 5s; }
     .animation-delay-6000 { animation-delay: 7.5s; }
 
-    /* Glass Theme Base Background & Layout */
+    /* Instant Zero-Lag Theme Switching Helper */
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after {
+      transition: none !important;
+    }
+
+    /* Glass Theme Base Background & Layout (GPU-Optimized, No Nested Backdrop Blur) */
     html.glass {
-      background-color: #f1f5f9 !important;
+      background-color: #eef2f7 !important;
     }
     html.glass body {
       background-color: transparent !important;
       color: #0f172a !important;
     }
+    #glassy-ambient-mesh {
+      display: none;
+      contain: strict;
+    }
     html.glass #glassy-ambient-mesh {
+      display: block !important;
       opacity: 1 !important;
     }
 
     html.glass header {
-      background: rgba(255, 255, 255, 0.72) !important;
-      backdrop-filter: blur(28px) saturate(200%) !important;
-      -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+      background: rgba(255, 255, 255, 0.78) !important;
+      backdrop-filter: blur(12px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
       border-bottom: 1px solid rgba(255, 255, 255, 0.85) !important;
-      box-shadow: 0 4px 25px 0 rgba(15, 23, 42, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9) !important;
+      box-shadow: 0 4px 20px 0 rgba(15, 23, 42, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9) !important;
     }
 
     html.glass .max-w-7xl {
-      background: rgba(255, 255, 255, 0.42) !important;
-      backdrop-filter: blur(20px) saturate(190%) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
-      border-color: rgba(255, 255, 255, 0.8) !important;
-      box-shadow: 0 20px 60px 0 rgba(15, 23, 42, 0.04) !important;
+      background: rgba(255, 255, 255, 0.35) !important;
+      border-color: rgba(255, 255, 255, 0.75) !important;
+      box-shadow: 0 16px 40px 0 rgba(15, 23, 42, 0.04) !important;
     }
 
     html.glass section {
@@ -165,21 +175,21 @@
     html.glass .bg-white,
     html.glass [class*="bg-white"],
     html.glass [class*="bg-[#f4f4f0]"] {
-      background: rgba(255, 255, 255, 0.62) !important;
-      backdrop-filter: blur(24px) saturate(190%) !important;
-      -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.85) !important;
-      box-shadow: inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.95), 0 10px 32px 0 rgba(15, 23, 42, 0.05) !important;
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      background: rgba(255, 255, 255, 0.68) !important;
+      backdrop-filter: blur(12px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.88) !important;
+      box-shadow: inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.95), 0 8px 24px 0 rgba(15, 23, 42, 0.05) !important;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.2s ease !important;
     }
 
     html.glass .bg-white:hover,
     html.glass [class*="bg-white"]:hover,
     html.glass [class*="bg-[#f4f4f0]"]:hover {
-      background: rgba(255, 255, 255, 0.82) !important;
-      transform: translateY(-4px) scale(1.008) !important;
+      background: rgba(255, 255, 255, 0.86) !important;
+      transform: translateY(-3px) !important;
       border-color: rgba(255, 255, 255, 1) !important;
-      box-shadow: inset 0 2px 2px 0 rgba(255, 255, 255, 1), 0 22px 50px 0 rgba(31, 38, 135, 0.12) !important;
+      box-shadow: inset 0 2px 2px 0 rgba(255, 255, 255, 1), 0 16px 36px 0 rgba(31, 38, 135, 0.1) !important;
     }
 
     /* Glass Shimmer Reflection Glare on Hover */
@@ -217,12 +227,12 @@
     html.glass button.bg-black,
     html.glass a.bg-black {
       background: rgba(15, 23, 42, 0.88) !important;
-      backdrop-filter: blur(16px) !important;
-      -webkit-backdrop-filter: blur(16px) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
       color: #ffffff !important;
       border: 1px solid rgba(255, 255, 255, 0.35) !important;
       box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.2), inset 0 1.5px 1px rgba(255, 255, 255, 0.45) !important;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease !important;
     }
     html.glass .bg-black:hover,
     html.glass button.bg-black:hover,
@@ -397,6 +407,9 @@
       const html = document.documentElement;
       const body = document.body;
 
+      // Disable expensive CSS transitions for 1 frame so theme switch is instantaneous
+      html.classList.add('theme-switching');
+
       html.classList.remove('dark', 'glass');
       if (body) {
         body.classList.remove('dark', 'dark-mode', 'glass', 'glass-mode');
@@ -416,6 +429,12 @@
       if (typeof updateThemeSwitcherUI === 'function') {
         updateThemeSwitcherUI(theme);
       }
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          html.classList.remove('theme-switching');
+        });
+      });
     };
 
     window.toggleDarkTheme = function() {
@@ -653,12 +672,12 @@
 </head>
 <body class="selection:bg-[#000000] selection:text-[#ffffff]">
 
-  <!-- Ambient Gradient Mesh Background (Active in Glassy UI Mode via alexburlis/glassyui) -->
-  <div id="glassy-ambient-mesh" class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden opacity-0 transition-opacity duration-700 ease-out">
-    <div class="absolute -top-32 -left-32 w-[34rem] h-[34rem] rounded-full bg-gradient-to-tr from-sky-300/35 via-indigo-200/25 to-blue-300/25 blur-3xl animate-blob"></div>
-    <div class="absolute top-1/4 -right-32 w-[38rem] h-[38rem] rounded-full bg-gradient-to-br from-purple-300/30 via-pink-200/25 to-rose-200/20 blur-3xl animate-blob animation-delay-2000"></div>
-    <div class="absolute top-2/3 -left-20 w-[36rem] h-[36rem] rounded-full bg-gradient-to-tr from-teal-200/30 via-emerald-100/20 to-sky-200/25 blur-3xl animate-blob animation-delay-4000"></div>
-    <div class="absolute -bottom-32 right-1/4 w-[40rem] h-[40rem] rounded-full bg-gradient-to-bl from-amber-200/25 via-orange-100/20 to-indigo-200/25 blur-3xl animate-blob animation-delay-6000"></div>
+  <!-- Ambient Gradient Mesh Background (GPU-Optimized Radial Gradients, Active Only in Glassy UI Mode) -->
+  <div id="glassy-ambient-mesh" class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden opacity-0">
+    <div class="absolute -top-32 -left-32 w-[36rem] h-[36rem] rounded-full animate-blob" style="background: radial-gradient(circle, rgba(125, 211, 252, 0.42) 0%, rgba(165, 180, 252, 0.18) 45%, transparent 72%);"></div>
+    <div class="absolute top-1/4 -right-32 w-[40rem] h-[40rem] rounded-full animate-blob animation-delay-2000" style="background: radial-gradient(circle, rgba(216, 180, 254, 0.36) 0%, rgba(251, 207, 232, 0.18) 45%, transparent 72%);"></div>
+    <div class="absolute top-2/3 -left-20 w-[38rem] h-[38rem] rounded-full animate-blob animation-delay-4000" style="background: radial-gradient(circle, rgba(153, 246, 228, 0.36) 0%, rgba(186, 230, 253, 0.16) 45%, transparent 72%);"></div>
+    <div class="absolute -bottom-32 right-1/4 w-[42rem] h-[42rem] rounded-full animate-blob animation-delay-6000" style="background: radial-gradient(circle, rgba(253, 230, 138, 0.3) 0%, rgba(199, 210, 254, 0.18) 45%, transparent 72%);"></div>
   </div>
 
   <!-- Custom Reticle Cursor -->
